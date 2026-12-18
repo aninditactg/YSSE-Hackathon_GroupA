@@ -162,3 +162,57 @@ table.scope-table th { background: var(--navy); color: var(--white); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 18px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 .site-footer a { margin: 0 8px; }
+
+/*
+ * Motion — subtle entrances & micro-interactions only (lightweight CSS;
+ * the 3D/Three.js layer stays Efaz's). Everything is disabled under
+ * prefers-reduced-motion below.
+ */
+@keyframes dtFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dtScaleIn {
+  from { opacity: 0; transform: scale(0.98) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+html { scroll-behavior: smooth; }
+
+.container { animation: dtFadeUp 0.45s ease both; }
+
+.check-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  animation: dtFadeUp 0.5s ease both;
+}
+.check-card:nth-child(2) { animation-delay: 0.05s; }
+.check-card:nth-child(3) { animation-delay: 0.1s; }
+.check-card:nth-child(4) { animation-delay: 0.15s; }
+.check-card:nth-child(5) { animation-delay: 0.2s; }
+.check-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(20, 48, 78, 0.12);
+}
+
+.result-card { animation: dtScaleIn 0.35s ease both; }
+.tab-panel { animation: dtFadeIn 0.25s ease both; }
+
+.btn-primary { transition: background 0.15s ease, transform 0.1s ease; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-secondary { transition: background 0.15s ease, transform 0.1s ease; }
+.btn-secondary:active { transform: scale(0.98); }
+.choice-btn { transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease; }
+.choice-btn:active { transform: scale(0.995); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

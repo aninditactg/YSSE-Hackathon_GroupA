@@ -32,6 +32,8 @@
 - [API contract](#api-contract)
 - [With MongoDB Atlas](#with-mongodb-atlas-pilot)
 - [Roadmap](#roadmap-srs-priorities)
+- [Requirements in detail (SRS)](#requirements-in-detail-from-srs-v10)
+- [Three-minute demo script](#three-minute-demo-script)
 - [Safety rules](#safety--privacy-rules-never-regress)
 - [Contributing](#contributing)
 
@@ -77,8 +79,7 @@ don't overwrite another member's area.
 
 | Member | Owns |
 |---|---|
-| **Shahed** | Project setup, integration, main-branch releases |
-| **Rabbi** | **M2 — Fake News Detection & Claim Verification** (`/news`) |
+| **Md Rabbi Miah (Shahed)** | Project lead — setup, integration & main-branch releases · **M2 — Fake News Detection & Claim Verification** (`/news`) |
 | **Al Amin** | MongoDB connection & shared database infrastructure, seed structure |
 | **Istiak Ashan** | Shared API dispatcher (`POST /api/checks`) & risk scoring engine |
 | **Nayem** | Shared URL validation & Risk Zone |
@@ -211,7 +212,7 @@ never added across modules. Unavailable data earns **zero** points.
 
 ---
 
-## Module M2 — Fake News Detection & Claim Verification (Rabbi)
+## Module M2 — Fake News Detection & Claim Verification (Md Rabbi Miah)
 
 Branch `feature/m2-news-verification` · merged to `main`.
 
@@ -296,6 +297,114 @@ Database failure returns **503** — never a clean verdict.
 | **P1 · Pilot** | Sign-in, private saved results, reports + moderation + appeals, bilingual UI — required before public reports |
 | **P2 · Extension** | Image similarity, OCR, vetted feeds, change alerts — each needs its own privacy/accuracy review |
 | Excluded | Payments, auto-takedowns, person blacklists, live scraping, running APKs, "truth" claims |
+
+---
+
+## Requirements in detail (from SRS v1.0)
+
+Source of truth: **Detectify Software Requirements Specification v1.0
+(18 Dec 2026)**. “Shall” = testable requirement; **P0 applies** unless a
+feature is marked P1/P2. Thresholds below are the v1 starting defaults —
+change them only via a versioned update here + code + tests together.
+
+### Screens, routes & access (SRS §02)
+
+| Route | Task | Access |
+|---|---|---|
+| `/` | Five check options, sample result, reference-data scope | Everyone |
+| `/donation` | Appeal + payment reference | Everyone |
+| `/news` | Claim vs reviewed fact checks | Everyone |
+| `/social` | Profile claim + one specific message | Everyone |
+| `/risk-zone` | Link / App tabs | Everyone |
+| `/learn` | Conscious Panel scenarios + lessons | Everyone |
+| `/history` | Open, rerun or delete saved results | Owner · P1 |
+| `/reports` | Submit concern, follow case, appeal | Member · P1 |
+| `/admin` | Review cases, manage references | Moderator · P1 |
+
+UX rules: compact mobile menu, labeled inputs, sample-data button, one
+primary action; result appears inline, focus moves to its heading, form
+stays editable; **Clear** wipes input + result. Guests see session counts
+in memory; members (P1) see only their own saves; inconclusive results
+are excluded from risk-band totals. Moderators see case evidence only;
+only an administrator grants moderator access — enforced server-side.
+
+### Success criteria (SRS §01.3)
+
+- Release candidate passes **every P0 scenario** in the acceptance matrix
+- ≥ 4 of 5 first-time testers complete a check unaided and can explain
+  *risk signal ≠ verified fact*
+- Small curated dataset is enough — its **size and date stay visible**
+
+### Matching defaults for v1 (SRS §15)
+
+| Rule | Default |
+|---|---|
+| D2 story reuse | Unicode/whitespace normalized, 3-word sequence sets, ≥ 10 words/story, Jaccard ≥ **0.80** |
+| Related news | Jaccard ≥ **0.50** — suggestions only, never a verdict |
+| L2 lookalike | One-character edit from a protected label of ≥ 5 chars, approved domains excluded |
+
+### Data model (MongoDB Atlas, SRS §11)
+
+Separate preview/production databases; UTC timestamps; opaque client IDs.
+
+| Collection | Key fields | Constraint |
+|---|---|---|
+| `references` | kind, matchKey, finding, evidenceUrl, reviewerId, status, reviewedAt, expiresAt | Index kind+matchKey+status; expired excluded on read |
+| `campaigns` | campaignId, beneficiaryKey, paymentHmac, storyTokens, sharedCollector | Unique campaignId; index paymentHmac |
+| `lessons` | slug, locale, tags, scenario, choices, explanation | Unique slug+locale |
+| `users` · P1 | providerSubject, role, locale | Unique providerSubject |
+| `history` · P1 | ownerId, kind, score, codes, ruleVersion, expiresAt | TTL 30 days (from `expiresAt`) |
+| `reports` · P1 | reporterId, targetKey, category, state, reviewerId, revision | Unique active reporter+target; 90 days after closure |
+| `audit` · P1 | actorId, caseId, action, reasonCode, time | Case+time; TTL 180 days |
+| `limits` | bucketKey (HMAC), count, expiresAt | Unique bucketKey + TTL |
+
+Payment matching uses **HMAC-SHA-256** with a server-held, versioned key.
+Raw numbers never enter history, logs or reports. Saved snapshots omit
+raw inputs; rerun = fresh form, evidence re-entered by the user.
+
+### Non-functional targets (SRS §12 — to measure, not claimed results)
+
+| ID | Target |
+|---|---|
+| NFR-01 | 95% of 100 warm checks < 2 s (500 fixtures, 10 concurrent) in preview |
+| NFR-02 | Keyboard-only at 360px & 1280px; visible focus; 4.5:1 contrast; never color alone |
+| NFR-03 | JSON ≤ 16 KiB; unknown keys / nested operators / markup rejected |
+| NFR-04 | 20 checks/min per client bucket; 5 reports/member/hour; `Retry-After` on 429 |
+| NFR-05 | Private results `no-store`; logs hold request ID, duration, module, error code only |
+| NFR-06 | P1: established session library, HttpOnly secure cookies, same-origin writes, deny-by-default roles |
+| NFR-07 | Dependency failure never returns a clean verdict — retry offered, untrusted text escaped |
+| NFR-08 | Unicode preserved; EN/Bangla/Banglish tested; UI strings in dictionaries |
+
+Never infer fraud from geography, religion, gender, language, income or
+follower count. One complaint contributes **zero** points.
+
+### Acceptance matrix (SRS §14, summary)
+
+| Tests | Covers | Expected |
+|---|---|---|
+| T01 | Donation D1+D2, collector suppression | 50 Elevated → 20 Caution |
+| T02 | News exact / changed date / conflicting | 70 High, then two nulls |
+| T03 | Social mismatch + OTP, safety warning | 75 High; warning ≠ S2 |
+| T04 | Link listed / short / malformed | 70 · 10 unresolved · 400 |
+| T05 | App publisher mismatch + installer | 60 Elevated; incomplete form rejected |
+| T06 | Score boundaries 0…130 + null | Inclusive bands, cap 100 |
+| T07 | Quiz first-attempt + restart | Stays 4/5 until restart |
+| T08–T09 | Keyboard/mobile UX; DB down + quota | Focus reset works; 503 then 429, clean logs |
+| T10–T11 · P1 | Cross-user access, duplicate reports, reversal | 404, one open case, audit kept |
+
+Evaluation: 10 unseen fictional examples per module (incl. benign
+lookalikes); report false alarms / missed warnings / inconclusive
+separately — fixture performance is never real-world accuracy.
+
+---
+
+## Three-minute demo script
+
+| Time | Beat |
+|---|---|
+| 0:00–0:50 | Paste the donation sample — expand D1 + D2 behind 50 points; show a documented collector removing D1 |
+| 0:50–1:40 | Change the news claim date → verdict disappears (Unverified); open the scholarship message, point at the code request |
+| 1:40–3:00 | Listed link vs unknown host, fake-publisher app, then one Conscious Panel question |
 
 ---
 
