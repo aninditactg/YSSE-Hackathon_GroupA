@@ -1,17 +1,29 @@
+/*
+ * Design tokens — THE color palette (see README "Color palette").
+ * Single source of truth. Components must use these variables, never raw
+ * hex. Need a new color? Add the token here + a row in the README table
+ * in the same PR, and keep text contrast >= 4.5:1 (NFR-02).
+ */
 :root {
   --navy: #14304e;
   --teal: #006d6d;
   --teal-dark: #005454;
   --bg: #f2f6f8;
   --card: #ffffff;
+  --white: #ffffff;
   --ink: #17232e;
   --muted: #46586a;
   --line: #c9d6de;
+  --nav-link: #e7f0f5;
+  --hover-bg: #eef3f6;
+  --tab-bg: #e3ecf1;
   --warn-bg: #fdf3e3;
   --warn-line: #b26a00;
   --danger-bg: #fdecea;
   --danger-line: #a42622;
   --ok-bg: #eaf5ec;
+  --ok-line: #1e7b34;
+  --info-bg: #eaf3f5;
 }
 
 * { box-sizing: border-box; }
@@ -31,20 +43,20 @@ body {
 
 .container { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
 
-.site-header { background: var(--navy); color: #fff; }
+.site-header { background: var(--navy); color: var(--white); }
 .header-inner {
   max-width: 960px; margin: 0 auto; padding: 12px 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.brand { color: var(--white); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
 .brand span { display: block; font-size: 0.72rem; font-weight: 400; opacity: 0.85; }
 .main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .main-nav a {
-  color: #e7f0f5; text-decoration: none; padding: 8px 10px; border-radius: 6px;
+  color: var(--nav-link); text-decoration: none; padding: 8px 10px; border-radius: 6px;
 }
 .main-nav a:hover { background: rgba(255,255,255,0.14); }
 .menu-toggle {
-  display: none; background: transparent; color: #fff; border: 1px solid #fff;
+  display: none; background: transparent; color: var(--white); border: 1px solid var(--white);
   border-radius: 6px; padding: 8px 12px; font-size: 0.95rem; cursor: pointer;
 }
 @media (max-width: 640px) {
@@ -82,24 +94,24 @@ label { display: block; font-weight: 600; margin-bottom: 4px; }
 .hint { font-size: 0.88rem; color: var(--muted); margin: 0 0 6px; }
 input[type="text"], input[type="url"], input[type="date"], select, textarea {
   width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
-  font: inherit; background: #fff; color: var(--ink);
+  font: inherit; background: var(--white); color: var(--ink);
 }
 textarea { min-height: 110px; }
-.field-error { color: #a42622; font-size: 0.9rem; margin: 4px 0 0; }
+.field-error { color: var(--danger-line); font-size: 0.9rem; margin: 4px 0 0; }
 .checkbox-row { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; }
 .checkbox-row input { margin-top: 4px; width: 18px; height: 18px; }
 
 .btn-primary {
-  background: var(--teal); color: #fff; border: 0; border-radius: 8px;
+  background: var(--teal); color: var(--white); border: 0; border-radius: 8px;
   padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer;
 }
 .btn-primary:hover { background: var(--teal-dark); }
 .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 .btn-secondary {
-  background: #fff; color: var(--navy); border: 1px solid var(--navy);
+  background: var(--white); color: var(--navy); border: 1px solid var(--navy);
   border-radius: 8px; padding: 11px 16px; font: inherit; cursor: pointer; margin-left: 8px;
 }
-.btn-secondary:hover { background: #eef3f6; }
+.btn-secondary:hover { background: var(--hover-bg); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .form-error {
   background: var(--danger-bg); border: 1px solid var(--danger-line);
@@ -109,7 +121,7 @@ textarea { min-height: 110px; }
 .result-card { border-left: 6px solid var(--teal); }
 .result-score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .score-badge {
-  font-size: 2rem; font-weight: 800; background: var(--navy); color: #fff;
+  font-size: 2rem; font-weight: 800; background: var(--navy); color: var(--white);
   border-radius: 10px; padding: 4px 16px;
 }
 .band-label { font-size: 1.25rem; font-weight: 700; }
@@ -129,7 +141,7 @@ details.result-details dt { font-weight: 600; }
 
 .tabs { display: flex; gap: 8px; margin: 18px 0 0; }
 .tab-btn {
-  border: 1px solid var(--line); border-bottom: 0; background: #e3ecf1;
+  border: 1px solid var(--line); border-bottom: 0; background: var(--tab-bg);
   padding: 10px 18px; border-radius: 8px 8px 0 0; font: inherit; cursor: pointer;
 }
 .tab-btn[aria-selected="true"] { background: var(--card); font-weight: 700; color: var(--teal-dark); }
@@ -137,16 +149,16 @@ details.result-details dt { font-weight: 600; }
 
 .choice-btn {
   display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px;
-  border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--white); font: inherit; cursor: pointer;
 }
 .choice-btn:hover { border-color: var(--teal); }
-.choice-btn.correct { border: 2px solid #1e7b34; background: var(--ok-bg); }
+.choice-btn.correct { border: 2px solid var(--ok-line); background: var(--ok-bg); }
 .choice-btn.wrong { border: 2px solid var(--danger-line); background: var(--danger-bg); }
-.explanation { background: #eaf3f5; border-radius: 8px; padding: 10px 14px; }
+.explanation { background: var(--info-bg); border-radius: 8px; padding: 10px 14px; }
 
 table.scope-table { border-collapse: collapse; width: 100%; background: var(--card); }
 table.scope-table th, table.scope-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-table.scope-table th { background: var(--navy); color: #fff; }
+table.scope-table th { background: var(--navy); color: var(--white); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 18px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 .site-footer a { margin: 0 8px; }

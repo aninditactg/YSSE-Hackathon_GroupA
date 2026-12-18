@@ -8,11 +8,47 @@ Built from the Software Requirements Specification v1.0 (18 Dec 2026):
 one TypeScript codebase (Next.js App Router), MongoDB Atlas via the official
 driver, deployable as one Vercel project.
 
-## Run it (demo mode — no database needed)
+## Initial setup — every member (≈5 minutes)
+
+One-time setup so everyone's environment (Node version, line endings,
+indent, editor) is identical. The repo enforces most of this automatically:
+`.nvmrc` (Node 20), `.editorconfig`, `.gitattributes` (LF everywhere),
+`.vscode/settings.json` + suggested extensions — VS Code will prompt you.
+
+Prerequisites:
+
+- **Node.js 20 LTS + npm** — with nvm: `nvm install` then `nvm use`
+  (reads `.nvmrc`). Without nvm, install Node 20 from nodejs.org.
+- **Git**, and a GitHub account with access to this repo.
+
+Then:
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+git clone https://github.com/aninditactg/YSSE-Hackathon_GroupA.git
+cd YSSE-Hackathon_GroupA
+npm install          # installs from package-lock.json — commit lockfile changes
+npm run dev          # http://localhost:3000
+```
+
+Verify your setup before writing code:
+
+```bash
+npm test             # T01–T07 must pass
+npm run typecheck    # strict TypeScript, no errors
+npm run build        # production build must pass
+```
+
+Optional: `cp .env.example .env.local` — only needed for MongoDB/pilot work.
+Demo mode works with **no `.env` file and no database**.
+
+Day-to-day workflow:
+
+```bash
+git checkout -b feature/<your-name>-<task>   # never commit straight to main
+# ... work, then:
+npm run typecheck && npm test && npm run build
+git add -A && git commit -m "feat: ..."
+git push -u origin feature/<your-name>-<task>   # then open a PR into main
 ```
 
 Without `MONGODB_URI`, checks run against a small built-in **fictional**
@@ -47,6 +83,36 @@ verdict (NFR-07). On Vercel, set Preview and Production variables separately.
 | `RATE_LIMIT_KEY` | HMAC key for rate-limit buckets |
 | `DEMO_MODE` | `true` = fictional demo data, reporting disabled |
 | `AUTH_SECRET` | P1 session secret (not used in P0) |
+
+## Color palette (all members: use these, don't invent new colors)
+
+Single source of truth: CSS variables in `app/globals.css` (`:root`).
+In components/CSS always use `var(--token)` — **never raw hex**.
+Need a new color? Add the token in `globals.css` + a row in this table in
+the same PR. Normal-text contrast must stay ≥ 4.5:1 (NFR-02), and meaning
+must never rely on color alone (bands always show a text label too).
+
+| Token | Hex | Used for |
+|---|---|---|
+| `--navy` | `#14304e` | Header, footer accents, score badge, table headers |
+| `--teal` | `#006d6d` | Primary buttons, focus outline, result left border |
+| `--teal-dark` | `#005454` | Primary button hover, check-card titles |
+| `--bg` | `#f2f6f8` | Page background |
+| `--card` / `--white` | `#ffffff` | Cards, inputs, text on navy/teal |
+| `--ink` | `#17232e` | Body text |
+| `--muted` | `#46586a` | Hints, secondary/meta text |
+| `--line` | `#c9d6de` | Borders, input outlines, dividers |
+| `--nav-link` | `#e7f0f5` | Nav link text on navy |
+| `--hover-bg` | `#eef3f6` | Secondary button hover |
+| `--tab-bg` | `#e3ecf1` | Inactive Risk Zone tab |
+| `--warn-bg` / `--warn-line` | `#fdf3e3` / `#b26a00` | Demo banner, caution notices |
+| `--danger-bg` / `--danger-line` | `#fdecea` / `#a42622` | Errors, form errors, code-request warning |
+| `--ok-bg` / `--ok-line` | `#eaf5ec` / `#1e7b34` | Next-step box, correct quiz answer |
+| `--info-bg` | `#eaf3f5` | Quiz explanations |
+
+Band colors are **not** separate colors — bands are communicated by their
+text label (“Few signals”, “Caution”, “Elevated”, “High”, “Insufficient
+evidence”), never by color alone.
 
 ## Project map (SRS §09)
 

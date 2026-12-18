@@ -1,0 +1,2 @@
+# Keep line endings LF in the repo on every OS (no CRLF noise in PRs).
+* text=auto eol=lf
