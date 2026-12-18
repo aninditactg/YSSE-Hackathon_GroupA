@@ -1,219 +1,331 @@
-# Detectify — YSSE Hackathon (Group A)
+<div align="center">
 
-A decision aid for people in Bangladesh who want to check a **donation appeal,
-a news claim, a social post, a link or an app** before acting. Every result
-shows what triggered concern, what remains unknown, and one useful next step.
+# Detectify
 
-Built from the Software Requirements Specification v1.0 (18 Dec 2026):
-one TypeScript codebase (Next.js App Router), MongoDB Atlas via the official
-driver, deployable as one Vercel project.
+### Fraud & Anomaly Detection — a decision aid for Bangladesh
 
-## Initial setup — every member (≈5 minutes)
+**Check a donation appeal, a news claim, a social post, a link or an app before you act.**
+*Show what triggered concern, what remains unknown, and one useful next step.*
 
-One-time setup so everyone's environment (Node version, line endings,
-indent, editor) is identical. The repo enforces most of this automatically:
-`.nvmrc` (Node 20), `.editorconfig`, `.gitattributes` (LF everywhere),
-`.vscode/settings.json` + suggested extensions — VS Code will prompt you.
+![Next.js](https://img.shields.io/badge/Next.js-15-35251F?style=for-the-badge&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb)
+![Vercel](https://img.shields.io/badge/Vercel-1_Project-000000?style=for-the-badge&logo=vercel)
 
-Prerequisites:
+`Software Requirements v1.0 · 18 Dec 2026 · Hackathon Edition`
 
-- **Node.js 20 LTS + npm** — with nvm: `nvm install` then `nvm use`
-  (reads `.nvmrc`). Without nvm, install Node 20 from nodejs.org.
-- **Git**, and a GitHub account with access to this repo.
+</div>
 
-Then:
+---
+
+## Contents
+
+- [Why Detectify](#why-detectify)
+- [Features at a glance](#features-at-a-glance)
+- [Team](#team--ownership)
+- [Color palettes](#color-palettes)
+- [Tech stack](#tech-stack)
+- [Quick start](#quick-start--every-member-5-minutes)
+- [Project structure](#project-structure)
+- [How scoring works](#how-scoring-works)
+- [Module M2 — News Verification](#module-m2--fake-news-detection--claim-verification-rabbi)
+- [API contract](#api-contract)
+- [With MongoDB Atlas](#with-mongodb-atlas-pilot)
+- [Roadmap](#roadmap-srs-priorities)
+- [Safety rules](#safety--privacy-rules-never-regress)
+- [Contributing](#contributing)
+
+---
+
+## Why Detectify
+
+> A donor receives an urgent appeal through a social post. Before sending
+> money or forwarding it, Detectify helps them inspect the evidence.
+
+Every result explains its scope, shows evidence in plain language, and
+suggests **one independent verification step**. The user makes the final
+decision — Detectify never claims definitive truth or safety.
+
+| Principle | In practice |
+|---|---|
+| No account needed | Guests complete every P0 check without signing in |
+| Evidence, not verdicts | Each signal shows its reason, points, coverage and skipped checks |
+| Unknown stays unknown | Inconclusive results show **no numeric score** — absence is never proof |
+| Never fabricate | No invented citations, sources or "fake" labels for unknown claims |
+| Fictional demo data | Sized and dated openly on the home page for judges |
+
+---
+
+## Features at a glance
+
+| Check | Route | What it does | Status |
+|---|---|---|---|
+| Donation | `/donation` | Story reuse (D2), shared payment number (D1), payment pressure (D3) vs reviewed campaigns | P0 integrated |
+| **News — M2** | `/news` | Claim vs reviewed references; Supported / Contradicted / Mixed / Unverified / Conflicting; source comparison + related news | **Complete** |
+| Social trust | `/social` | Handle vs reviewed directory, code-request / urgency / advance-fee detection incl. Bangla & Banglish | P0 integrated |
+| Risk Zone | `/risk-zone` | Link host inspection (never fetched) + app publisher/package comparison (never installed) | P0 integrated |
+| Conscious Panel | `/learn` | One lesson per check + 5 practice scenarios with first-attempt scoring | P0 integrated |
+| Guest dashboard | `/` | Session-only check counts (in memory), inconclusive shown separately | P0 integrated |
+| History · Reports · Admin | `/history` `/reports` `/admin` | Saved results, moderation, appeals | P1 pilot (scaffolded) |
+
+---
+
+## Team & ownership
+
+One module, one owner. Respect the boundaries — reuse shared pieces,
+don't overwrite another member's area.
+
+| Member | Owns |
+|---|---|
+| **Shahed** | Project setup, integration, main-branch releases |
+| **Rabbi** | **M2 — Fake News Detection & Claim Verification** (`/news`) |
+| **Al Amin** | MongoDB connection & shared database infrastructure, seed structure |
+| **Istiak Ashan** | Shared API dispatcher (`POST /api/checks`) & risk scoring engine |
+| **Nayem** | Shared URL validation & Risk Zone |
+| **Efaz** | Global UI components, dashboard & Three.js |
+| **Anindita** | Conscious Panel, lessons & deployment |
+
+---
+
+## Color palettes
+
+> **Rule for everyone:** use the CSS variables — never raw hex in components.
+> Need a new color? Add the token + a row in this table in the same PR.
+> Text contrast ≥ 4.5:1, and meaning never by color alone (bands always
+> show a text label).
+
+### Detectify global palette — `app/globals.css`
+
+<table>
+<tr><th>Swatch</th><th>Token</th><th>Hex</th><th>Used for</th></tr>
+<tr><td style="background-color:#14304E">&nbsp;</td><td><code>--navy</code></td><td><code>#14304E</code></td><td>Header, score badge, table headers</td></tr>
+<tr><td style="background-color:#006D6D">&nbsp;</td><td><code>--teal</code></td><td><code>#006D6D</code></td><td>Primary buttons, focus outline</td></tr>
+<tr><td style="background-color:#005454">&nbsp;</td><td><code>--teal-dark</code></td><td><code>#005454</code></td><td>Button hover, card titles</td></tr>
+<tr><td style="background-color:#F2F6F8">&nbsp;</td><td><code>--bg</code></td><td><code>#F2F6F8</code></td><td>Page background</td></tr>
+<tr><td style="background-color:#FFFFFF">&nbsp;</td><td><code>--card</code></td><td><code>#FFFFFF</code></td><td>Cards, inputs</td></tr>
+<tr><td style="background-color:#17232E">&nbsp;</td><td><code>--ink</code></td><td><code>#17232E</code></td><td>Body text</td></tr>
+<tr><td style="background-color:#46586A">&nbsp;</td><td><code>--muted</code></td><td><code>#46586A</code></td><td>Hints, meta text</td></tr>
+<tr><td style="background-color:#C9D6DE">&nbsp;</td><td><code>--line</code></td><td><code>#C9D6DE</code></td><td>Borders, dividers</td></tr>
+<tr><td style="background-color:#FDF3E3">&nbsp;</td><td><code>--warn-*</code></td><td><code>#FDF3E3</code> / <code>#B26A00</code></td><td>Demo banner, caution</td></tr>
+<tr><td style="background-color:#FDECEA">&nbsp;</td><td><code>--danger-*</code></td><td><code>#FDECEA</code> / <code>#A42622</code></td><td>Errors, code-request warning</td></tr>
+<tr><td style="background-color:#EAF5EC">&nbsp;</td><td><code>--ok-*</code></td><td><code>#EAF5EC</code> / <code>#1E7B34</code></td><td>Next-step box, correct answer</td></tr>
+</table>
+
+### M2 News palette — Chocolate & Sky Blue (`components/news/news.module.css`)
+
+<table>
+<tr><th>Swatch</th><th>Token</th><th>Hex</th><th>Used for</th></tr>
+<tr><td style="background-color:#35251F">&nbsp;</td><td><code>--chocolate</code></td><td><code>#35251F</code></td><td>Headings, primary buttons, text</td></tr>
+<tr><td style="background-color:#BBDCF9">&nbsp;</td><td><code>--sky</code></td><td><code>#BBDCF9</code></td><td>Supported banner, accents, hover</td></tr>
+<tr><td style="background-color:#F8F7F4">&nbsp;</td><td><code>--cloud</code></td><td><code>#F8F7F4</code></td><td>Panels, page surfaces</td></tr>
+<tr><td style="background-color:#E8D8C5">&nbsp;</td><td><code>--almond</code></td><td><code>#E8D8C5</code></td><td>Contradicted banner, borders, chips</td></tr>
+<tr><td style="background-color:#806455">&nbsp;</td><td><code>--mocha</code></td><td><code>#806455</code></td><td>Secondary text, borders, focus</td></tr>
+</table>
+
+---
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 15 (App Router) — one app for UI + API, no separate backend |
+| Language | TypeScript, strict mode |
+| Validation | Zod (strict schemas, unknown keys rejected) |
+| Database | MongoDB Atlas via the official Node.js driver |
+| Domains | `tldts` (registrable-domain parsing) |
+| Tests | Vitest (rules, service, acceptance scenarios) |
+| Deployment | One Vercel project (Preview + Production env vars separately) |
+
+---
+
+## Quick start — every member (~5 minutes)
+
+One-time setup so everyone's environment is identical. The repo enforces
+most of it automatically: `.nvmrc` (Node 20), `.editorconfig`,
+`.gitattributes` (LF everywhere), `.vscode/settings.json` + suggested
+extensions (VS Code will prompt you).
+
+**Prerequisites:** Node.js 20 LTS + npm (with nvm: `nvm install && nvm use`),
+Git, GitHub access to this repo.
 
 ```bash
 git clone https://github.com/aninditactg/YSSE-Hackathon_GroupA.git
 cd YSSE-Hackathon_GroupA
-npm install          # installs from package-lock.json — commit lockfile changes
+npm install          # from package-lock.json — commit lockfile changes
 npm run dev          # http://localhost:3000
 ```
 
-Verify your setup before writing code:
+Verify before writing code:
 
 ```bash
-npm test             # T01–T07 must pass
+npm test             # acceptance scenarios must pass
 npm run typecheck    # strict TypeScript, no errors
 npm run build        # production build must pass
 ```
 
-Optional: `cp .env.example .env.local` — only needed for MongoDB/pilot work.
-Demo mode works with **no `.env` file and no database**.
+Demo mode needs **no `.env` file and no database** — checks run on the
+built-in fictional dataset. Press **“Use sample data”** on any form
+(e.g. donation sample → D1 + D2 = **50 Elevated**; listed link → **70 High**).
 
-Day-to-day workflow:
+Optional for Mongo/pilot work: `cp .env.example .env.local`.
 
-```bash
-git checkout -b feature/<your-name>-<task>   # never commit straight to main
-# ... work, then:
-npm run typecheck && npm test && npm run build
-git add -A && git commit -m "feat: ..."
-git push -u origin feature/<your-name>-<task>   # then open a PR into main
+---
+
+## Project structure
+
+```
+app/(public)/            Pages — / /donation /news /social /risk-zone /learn (+ P1)
+app/api/checks/          POST /api/checks (dispatcher, kind: ...) · lessons · P1 stubs
+components/              Shared UI — forms, ResultCard, guest dashboard, header
+components/news/         M2 news components + Chocolate & Sky Blue module CSS
+lib/contracts/           Zod schemas + shared result/error types
+lib/rules/               Pure signal rules — donation · news · social · link · app · scoring
+lib/server/              Mongo client (Al Amin) · news.service (M2) · repositories · HMAC · rate limit
+lib/data/                Fictional fixtures · 33 news records · lessons & quiz · samples
+scripts/seed.ts          Repeatable Mongo seed (idempotent upserts + indexes)
+tests/                   Acceptance T01–T07 + tests/news/ (M2 spec scenarios)
 ```
 
-Without `MONGODB_URI`, checks run against a small built-in **fictional**
-fixture dataset (size + date are shown on the home page, per SRS §01.3).
-Try each form's **“Use sample data”** button — e.g. the donation sample
-scores **D1 + D2 = 50 (Elevated)**, the listed link host scores **70 (High)**.
+---
 
-```bash
-npm test           # acceptance scenarios T01–T07 (SRS §14)
-npm run typecheck  # strict TypeScript
-npm run build      # production build
+## How scoring works
+
+Rule set **v1** — each signal counted once per check, capped at 100,
+never added across modules. Unavailable data earns **zero** points.
+
+| Check | Signals |
+|---|---|
+| Donation | D1 shared number **30** · D2 story reused **20** · D3 payment pressure **10** |
+| News | N1 contradicted **70** · N2 mixed **35** · N3 supported **0** *(one only)* |
+| Social | S1 handle differs **25** · S2 code request **40** · S3 urgency **10** · S4 advance fee **20** |
+| Link | L1 listed host **70** · L2 lookalike brand **25** · L3 shortener **10** · L4 numeric IP **15** |
+| App | A1 publisher mismatch **35** · A2 unsolicited install **25** · A3 remote control **25** · A4 reviewed warning **70** |
+
+| Score | Band | Guidance |
+|---|---|---|
+| 0–19 | Few signals | Check the original source before acting |
+| 20–49 | Caution | Review the highlighted evidence |
+| 50–69 | Elevated | Pause and verify through another channel |
+| 70–100 | High | Avoid acting while unresolved |
+| *no score* | Insufficient evidence | Shown without a badge — never guessed |
+
+---
+
+## Module M2 — Fake News Detection & Claim Verification (Rabbi)
+
+Branch `feature/m2-news-verification` · merged to `main`.
+
+**Frontend** (`/news`): claim textarea with character counter, optional
+source URL + publication date, Verify / Clear Input / Try an Example
+(6 samples), loading skeleton, invalid-input + DB-failure retry states,
+result with verdict banner, risk explanation, recommended action,
+**source comparison** (date / location / number differences), up to
+**3 related records**, Conscious Panel lesson link.
+
+**Backend:** shared `POST /api/checks` (`kind:"news"`) →
+`lib/server/news.service.ts` → `lib/rules/news.ts`:
+
+1. Zod validation (claim 10–2,000 chars, http(s) URL, date format)
+2. Normalization — Unicode NFC, Bengali digits → Latin (৩০ = 30),
+   case/whitespace, terminal punctuation; numbers & negations preserved
+3. Matching — exact normalized claim; Jaccard ≥ 0.50 related suggestions
+   only; verdicts require compatible date/place/subject, active + unexpired
+4. Statuses — `supported` · `contradicted` · `mixed` · `unverified` ·
+   `conflicting-sources`; unknown ≠ fake; conflicting → score `null`
+
+**Demo dataset:** 33 fictional records in `lib/data/newsReferences.ts`
+(English / Bangla / Banglish · education, university, scholarship,
+employment, public services, technology, financial, emergency, social
+rumors · supported / contradicted / mixed / expired / conflicting pair).
+Seed to Atlas with `npm run seed` (upsert by `referenceId` — re-running
+never duplicates). **Try:** metro contradiction · scholarship supported ·
+9-July unverified · bus-fare conflicting · বাংলা metro · Banglish admission.
+
+**Tests:** `tests/news/` covers all 15 module scenarios.
+
+**Limitations:** global theme migration (Tailwind etc.) belongs to Efaz —
+M2 keeps a scoped palette until then; Atlas seed execution needs real
+credentials (fixture path is what tests exercise); URL validation sits in
+the schema/service until Nayem's shared helper lands.
+
+---
+
+## API contract
+
+```http
+POST /api/checks
+{ "kind": "news", "claim": "Metro rail services in Dhaka will stop completely from Monday" }
+
+200 →
+{ "kind": "news", "verificationStatus": "contradicted", "score": 70, "band": "high",
+  "coverage": "full",
+  "signals": [{ "id": "N1", "points": 70, "reason": "A reviewed reference contradicts this claim." }],
+  "skipped": [], "ruleVersion": "v1", "referenceDate": "2026-12-18",
+  "relatedClaims": [], "action": "Do not rely on this claim. Open the reviewed source to see why.",
+  "lesson": "check-news-claims" }
 ```
+
+Errors: `400` validation · `413` > 16 KiB · `429` rate limited
+(20/min, `Retry-After`) · `503` verification unavailable. Responses are
+`no-store` and never echo raw submitted evidence.
+
+---
 
 ## With MongoDB Atlas (pilot)
 
-Set the variables from `.env.example` (copy to `.env.local`, never commit
-secrets), then seed the same fictional records:
-
-```bash
-npm run seed
-```
-
-`lib/server/repositories.ts` switches automatically: no `MONGODB_URI` →
-fixtures; configured → MongoDB `references`/`campaigns` collections. A
-database failure returns **503 “Verification unavailable”**, never a clean
-verdict (NFR-07). On Vercel, set Preview and Production variables separately.
+Set variables from `.env.example` in Vercel (Preview ≠ Production),
+then `npm run seed`. `lib/server/repositories.ts` switches automatically:
+no `MONGODB_URI` → fixtures; configured → Atlas `references`/`campaigns`.
+Database failure returns **503** — never a clean verdict.
 
 | Variable | Purpose |
 |---|---|
-| `MONGODB_URI` / `MONGODB_DB` | Server-only Atlas connection (required at Mongo startup) |
-| `MATCH_HMAC_KEY` | HMAC key for payment-number digests (DATA-01) |
+| `MONGODB_URI` / `MONGODB_DB` | Server-only Atlas connection |
+| `MATCH_HMAC_KEY` | HMAC key for payment-number digests |
 | `RATE_LIMIT_KEY` | HMAC key for rate-limit buckets |
-| `DEMO_MODE` | `true` = fictional demo data, reporting disabled |
+| `DEMO_MODE` | `true` = fictional demo, reporting disabled |
 | `AUTH_SECRET` | P1 session secret (not used in P0) |
 
-## Color palette (all members: use these, don't invent new colors)
+---
 
-Single source of truth: CSS variables in `app/globals.css` (`:root`).
-In components/CSS always use `var(--token)` — **never raw hex**.
-Need a new color? Add the token in `globals.css` + a row in this table in
-the same PR. Normal-text contrast must stay ≥ 4.5:1 (NFR-02), and meaning
-must never rely on color alone (bands always show a text label too).
+## Roadmap (SRS priorities)
 
-| Token | Hex | Used for |
-|---|---|---|
-| `--navy` | `#14304e` | Header, footer accents, score badge, table headers |
-| `--teal` | `#006d6d` | Primary buttons, focus outline, result left border |
-| `--teal-dark` | `#005454` | Primary button hover, check-card titles |
-| `--bg` | `#f2f6f8` | Page background |
-| `--card` / `--white` | `#ffffff` | Cards, inputs, text on navy/teal |
-| `--ink` | `#17232e` | Body text |
-| `--muted` | `#46586a` | Hints, secondary/meta text |
-| `--line` | `#c9d6de` | Borders, input outlines, dividers |
-| `--nav-link` | `#e7f0f5` | Nav link text on navy |
-| `--hover-bg` | `#eef3f6` | Secondary button hover |
-| `--tab-bg` | `#e3ecf1` | Inactive Risk Zone tab |
-| `--warn-bg` / `--warn-line` | `#fdf3e3` / `#b26a00` | Demo banner, caution notices |
-| `--danger-bg` / `--danger-line` | `#fdecea` / `#a42622` | Errors, form errors, code-request warning |
-| `--ok-bg` / `--ok-line` | `#eaf5ec` / `#1e7b34` | Next-step box, correct quiz answer |
-| `--info-bg` | `#eaf3f5` | Quiz explanations |
-
-Band colors are **not** separate colors — bands are communicated by their
-text label (“Few signals”, “Caution”, “Elevated”, “High”, “Insufficient
-evidence”), never by color alone.
-
-## Project map (SRS §09)
-
-```
-app/(public)/          Pages: / /donation /news /social /risk-zone /learn (+ P1 placeholders)
-app/api/checks/        POST /api/checks — discriminated by kind (guest)
-app/api/lessons/       GET  /api/lessons?kind=&signal=
-app/api/history|reports, app/api/admin/cases/[id]/   P1 stubs → 501 P1_NOT_IMPLEMENTED
-components/            Forms, ResultCard, SessionDashboard (guest counts), SiteHeader
-lib/contracts/         Zod schemas + shared result/error types (strict, no unknown keys)
-lib/rules/             Pure rule functions per module: donation, news, social, link, app, scoring, text
-lib/server/            Mongo client, HMAC digests, rate limit, repositories, check service
-lib/data/              Fictional fixtures, lessons + Conscious Panel quiz, sample inputs
-scripts/seed.ts        Repeatable Mongo seed (indexes + upserts)
-tests/checks.test.ts   T01–T07 acceptance tests
-```
-
-Routes from SRS §02: `/` (five checks, sample result, data scope, guest
-dashboard), `/donation`, `/news`, `/social`, `/risk-zone` (Link/App tabs),
-`/learn` (Conscious Panel), and P1 pages `/history`, `/reports`, `/admin`.
-
-## Scoring (rule set v1, SRS §08)
-
-| Check | Signals (points) |
+| Priority | Scope |
 |---|---|
-| Donation | D1 shared number 30 · D2 story reused 20 · D3 payment pressure 10 |
-| News | N1 contradicted 70 · N2 mixed 35 · N3 supported 0 (one only; conflicting/unverified → no score) |
-| Social | S1 handle differs 25 · S2 code request 40 · S3 urgency 10 · S4 advance fee 20 |
-| Link | L1 listed host 70 · L2 lookalike brand 25 · L3 shortener 10 · L4 numeric IP 15 |
-| App | A1 publisher/package mismatch 35 · A2 unsolicited install 25 · A3 remote control 25 · A4 reviewed warning 70 |
+| **P0 · Demo** | Five checks, shared result view, reference library, guest dashboard, Conscious Panel — *this release* |
+| **P1 · Pilot** | Sign-in, private saved results, reports + moderation + appeals, bilingual UI — required before public reports |
+| **P2 · Extension** | Image similarity, OCR, vetted feeds, change alerts — each needs its own privacy/accuracy review |
+| Excluded | Payments, auto-takedowns, person blacklists, live scraping, running APKs, "truth" claims |
 
-Bands: 0–19 Few signals · 20–49 Caution · 50–69 Elevated · 70–100 High ·
-no score = Insufficient evidence. Scores are capped at 100, never added
-across modules, and unavailable data never earns points.
+---
 
-## Module M2 — Fake News Detection & Claim Verification (owner: Rabbi)
+## Safety & privacy rules (never regress)
 
-Branch: `feature/m2-news-verification` → merged to `main`.
+- Submitted links are **never fetched** — parsing only; user links render as inert text
+- Payment numbers compared as **HMAC-SHA-256 digests**; raw numbers never logged, stored or echoed
+- 16 KiB request limit, strict schemas, `no-store` responses, rate limiting
+- Guest inputs are processed and discarded — nothing raw is persisted or logged
+- Only reviewed-source URLs are clickable; errors never leak internals
 
-- **Page:** `/news` — `components/news/` (form with character counter,
-  Verify/Clear/Try-an-Example cycling 6 samples, loading skeleton, retry
-  state, result with verdict banner, risk explanation, recommended action,
-  source comparison with date/location/number differences, up to 3 related
-  records, Conscious Panel lesson link). Scoped Chocolate & Sky Blue theme
-  in `components/news/news.module.css`; global styles untouched.
-- **Backend:** shared `POST /api/checks` dispatcher (`kind: "news"`, owned
-  by Istiak Ashan) now routes to `lib/server/news.service.ts`
-  (`verifyNews`, injectable repository for tests). Rules in
-  `lib/rules/news.ts`: Unicode/Bengali-digit normalization, exact matching,
-  Jaccard ≥ 0.50 related suggestions only, compatible date/place/subject +
-  active/unexpired gating, N1 70 / N2 35 / N3 0, conflicting/unverified →
-  score `null`. Response adds `verificationStatus` + `relatedClaims`
-  alongside the shared contract fields.
-- **Data:** `lib/data/newsReferences.ts` — 33 fictional records (EN/Bangla/
-  Banglish; education, university, scholarship, employment, public service,
-  technology, financial, emergency, social rumors; supported/contradicted/
-  mixed, one expired, one conflicting pair). Seed into MongoDB `references`
-  with `npm run seed` (upsert by `referenceId`, safe to re-run). Without
-  `MONGODB_URI` the page runs on these fixtures; with it, `searchNews`
-  queries Atlas and excludes expired records. DB failure → 503, never a
-  verdict.
-- **Samples to try:** metro contradiction, scholarship supported, 9-July
-  unverified, bus-fare conflicting, বাংলা metro supported, Banglish
-  admission (৩০ digits).
-- **Tests:** `tests/news/` (normalization/similarity + all 15 spec
-  scenarios). Run `npm test`.
-- **Integration notes / limitations:** no Tailwind (project uses
-  `app/globals.css` tokens; adding Tailwind is a global-UI decision for
-  Efaz). Nayem's URL helper is not yet in the repo, so http(s) `sourceUrl`
-  validation lives in the Zod schema + `news.service`. Atlas execution of
-  the seed needs real credentials — code paths are implemented and the
-  fixture path is what tests/smoke tests exercise. Scoring stays in the
-  shared engine (`lib/rules/scoring.ts`); M2 only emits N1/N2/N3 signals.
+---
 
-## Member handover — who works on what
+## Contributing
 
-Work on a **feature branch** (`feature/<name>-<task>`) and open a PR into
-`main`; keep `main` deployable (CI must pass: typecheck, tests, build).
+```bash
+git checkout -b feature/<your-name>-<task>   # never commit straight to main
+# work in your module only — see Team table
+npm run typecheck && npm test && npm run build
+git push -u origin feature/<your-name>-<task>   # then open a PR (template applies)
+```
 
-- **Frontend / UX member** — `app/(public)/**`, `components/**`.
-  Next: responsive polish at 360px/1280px, keyboard-focus audit (T08),
-  bilingual (EN/BN) dictionaries for the P1 pilot (NFR-08).
-- **Backend / rules member** — `lib/rules/**`, `lib/server/checkService.ts`,
-  `app/api/**`. Next: tune phrase lists (EN/Bangla/Banglish) with the
-  safety-warning exclusions intact, add the evaluation set of 10 unseen
-  examples per module (SRS §14), keep rules pure (no DB writes).
-- **Data / QA member** — `lib/data/fixtures.ts`, `scripts/seed.ts`, `tests/**`.
-  Next: run T09 (disconnect Atlas → 503, exceed quota → 429, check logs hold
-  no raw inputs), verify seeded counts match the home-page scope table.
+Keep `main` deployable at all times. If you change setup, scoring or
+palette — update this README in the same PR.
 
-**P1 pilot (do not build before the DEP-03 gate):** sign-in with an
-established session library + HttpOnly cookies, private saved history
-(redacted snapshots, 30-day TTL), report submission + moderation queue +
-appeals, and moving the demo rate limiter to the Mongo `limits` collection.
-The stub endpoints and placeholder pages mark exactly where this lands;
-collection schemas are in SRS §11.
+---
 
-## Safety rules baked in (do not regress)
+<div align="center">
 
-- Submitted links are **never fetched** — parsing only; user links render as inert text.
-- Payment numbers are compared as **HMAC-SHA-256 digests**; raw numbers never reach logs, history or responses.
-- A request limit of 16 KiB, strict schemas, no-store cache headers, 20 checks/min rate limit.
-- No claims of definitive truth/safety; inconclusive results show no numeric badge.
-- Excluded forever (SRS §01.1): payments, automatic takedowns, person blacklists, live scraping, running APKs.
+**Detectify** · Rule set v1 · Reference date 2026-12-18
+*All records shown in demo mode are fictional.*
+
+</div>
