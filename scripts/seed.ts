@@ -12,10 +12,10 @@ import {
   KNOWN_APPS,
   LINK_SHORTENERS,
   LINK_WARNING_HOSTS,
-  NEWS_FIXTURES,
   PROTECTED_BRANDS,
   SOCIAL_DIRECTORY,
 } from "../lib/data/fixtures";
+import { NEWS_REFERENCES, newsSeedMatchKey } from "../lib/data/newsReferences";
 
 function hmac(value: string): string {
   const key = process.env.MATCH_HMAC_KEY || "demo-only-match-key-change-in-production";
@@ -42,21 +42,40 @@ async function main() {
       { upsert: true },
     );
 
-  for (const ref of NEWS_FIXTURES) {
-    await upsertRef({
-      kind: "news",
-      matchKey: ref.claim.toLowerCase(),
-      claim: ref.claim,
-      finding: ref.finding,
-      context: ref.publisher,
-      evidenceUrl: ref.evidenceUrl,
-      effectiveDate: ref.effectiveDate,
-      place: ref.place,
-      reviewerId: "demo-reviewer",
-      status: "active",
-      reviewedAt: new Date(ref.reviewedAt),
-      expiresAt,
-    });
+  // M2 news records (33 fictional). Upserted by referenceId so the
+  // intentional conflicting pair (same claim, different finding/publisher)
+  // both survive, and re-running the seed never duplicates records.
+  for (const ref of NEWS_REFERENCES) {
+    await refs.updateOne(
+      { kind: "news", referenceId: ref.id },
+      {
+        $set: {
+          kind: "news",
+          referenceId: ref.id,
+          matchKey: newsSeedMatchKey(ref),
+          claim: ref.claim,
+          finding: ref.finding,
+          context: ref.publisher,
+          publisher: ref.publisher,
+          evidenceUrl: ref.evidenceUrl,
+          effectiveDate: ref.effectiveDate,
+          place: ref.place,
+          subject: ref.subject,
+          category: ref.category,
+          language: ref.language,
+          keywords: ref.keywords,
+          explanation: ref.explanation,
+          reviewerId: ref.reviewerId,
+          status: ref.status,
+          reviewedAt: new Date(ref.reviewedAt),
+          expiresAt: new Date(ref.expiresAt),
+          version: ref.version,
+          createdAt: new Date(ref.reviewedAt),
+          updatedAt: new Date(ref.reviewedAt),
+        },
+      },
+      { upsert: true },
+    );
   }
   for (const entry of SOCIAL_DIRECTORY) {
     await upsertRef({
@@ -126,7 +145,7 @@ async function main() {
   await campaigns.createIndex({ paymentHmac: 1, reviewState: 1 });
 
   console.log(
-    `Seeded fictional demo data into "${dbName}": ${NEWS_FIXTURES.length} news, ` +
+    `Seeded fictional demo data into "${dbName}": ${NEWS_REFERENCES.length} news, ` +
       `${CAMPAIGN_FIXTURES.length} campaigns, ${KNOWN_APPS.length} apps, link lists.`,
   );
   await client.close();

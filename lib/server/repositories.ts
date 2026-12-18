@@ -5,14 +5,15 @@ import {
   KNOWN_APPS,
   LINK_SHORTENERS,
   LINK_WARNING_HOSTS,
-  NEWS_FIXTURES,
   PROTECTED_BRANDS,
   SOCIAL_DIRECTORY,
 } from "../data/fixtures";
+import { NEWS_REFERENCES } from "../data/newsReferences";
 import type { DonationComparison } from "../rules/donation";
 import type { AppReferenceData, KnownApp } from "../rules/app";
 import type { LinkReferenceData } from "../rules/link";
-import type { NewsReference } from "../rules/news";
+import { normalizeClaimText, type NewsReference } from "../rules/news";
+import { REFERENCE_DATE } from "../rules/scoring";
 import type { SocialDirectoryEntry } from "../rules/social";
 import { jaccard, normalizeText, tokensOf, trigramSet } from "../rules/text";
 import { paymentHmac } from "./hmac";
@@ -136,43 +137,74 @@ export async function searchNews(input: {
   claim: string;
   publicationDate?: string;
 }): Promise<NewsSearchResult> {
-  const toRef = (r: (typeof NEWS_FIXTURES)[number]): NewsReference => ({ ...r });
   let all: NewsReference[];
 
   if (!isMongoConfigured()) {
-    all = NEWS_FIXTURES.map(toRef);
+    // Fixture demo mode: active, unexpired M2 records only (expiry vs the
+    // dataset reference date so the demo is deterministic).
+    all = NEWS_REFERENCES.filter(
+      (r) => r.status === "active" && r.expiresAt > REFERENCE_DATE,
+    ).map((r) => ({
+      id: r.id,
+      claim: r.claim,
+      finding: r.finding,
+      publisher: r.publisher,
+      evidenceUrl: r.evidenceUrl,
+      effectiveDate: r.effectiveDate,
+      place: r.place,
+      subject: r.subject,
+      category: r.category,
+      language: r.language,
+      keywords: r.keywords,
+      explanation: r.explanation,
+      reviewedAt: r.reviewedAt,
+    }));
   } else {
     try {
       const db = await getDb();
-      const now = new Date();
       const docs = await db
         .collection("references")
-        .find({
-          kind: "news",
-          status: "active",
-          $or: [{ expiresAt: { $exists: false } }, { expiresAt: { $gt: now } }],
-        })
-        .limit(200)
+        .find({ kind: "news", status: "active" })
+        .limit(500)
         .toArray();
-      all = docs.map((d) => ({
-        id: String(d._id),
-        claim: String(d.claim ?? d.matchKey ?? ""),
-        finding: (d.finding ?? "mixed") as NewsReference["finding"],
-        publisher: String(d.context ?? "Reviewed source"),
-        evidenceUrl: String(d.evidenceUrl ?? ""),
-        effectiveDate: d.effectiveDate ? String(d.effectiveDate) : undefined,
-        place: d.place ? String(d.place) : undefined,
-        reviewedAt: d.reviewedAt ? String(d.reviewedAt) : "",
-      }));
+      const expiryOf = (d: Record<string, unknown>): string | undefined => {
+        const v = d.expiresAt;
+        if (v instanceof Date) return v.toISOString().slice(0, 10);
+        return typeof v === "string" ? v : undefined;
+      };
+      all = docs
+        .map((d) => ({
+          id: String(d._id),
+          claim: String(d.claim ?? d.matchKey ?? ""),
+          finding: (d.finding ?? "mixed") as NewsReference["finding"],
+          publisher: String(d.publisher ?? d.context ?? "Reviewed source"),
+          evidenceUrl: String(d.evidenceUrl ?? ""),
+          effectiveDate: d.effectiveDate ? String(d.effectiveDate) : undefined,
+          place: d.place ? String(d.place) : undefined,
+          subject: d.subject ? String(d.subject) : undefined,
+          category: d.category ? String(d.category) : undefined,
+          language: d.language ? String(d.language) : undefined,
+          keywords: Array.isArray(d.keywords) ? d.keywords.map(String) : undefined,
+          explanation: d.explanation ? String(d.explanation) : undefined,
+          reviewedAt: d.reviewedAt
+            ? d.reviewedAt instanceof Date
+              ? d.reviewedAt.toISOString().slice(0, 10)
+              : String(d.reviewedAt)
+            : "",
+          _expiresAt: expiryOf(d as Record<string, unknown>),
+        }))
+        // Expired references are excluded on read (module spec §5 Step 4).
+        .filter((r) => !r._expiresAt || r._expiresAt > REFERENCE_DATE)
+        .map(({ _expiresAt, ...rest }) => rest);
     } catch (err) {
       if (err instanceof DependencyUnavailableError) throw err;
       throw new DependencyUnavailableError();
     }
   }
 
-  const normalizedClaim = normalizeText(input.claim);
+  const normalizedClaim = normalizeClaimText(input.claim);
   const exactEligible = all.filter((ref) => {
-    if (normalizeText(ref.claim) !== normalizedClaim) return false;
+    if (normalizeClaimText(ref.claim) !== normalizedClaim) return false;
     if (input.publicationDate && ref.effectiveDate && input.publicationDate !== ref.effectiveDate) {
       return false;
     }

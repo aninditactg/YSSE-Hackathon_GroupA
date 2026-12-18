@@ -38,7 +38,20 @@ const newsInput = z
   .object({
     kind: z.literal("news"),
     claim: plainText(10, 2000),
-    sourceUrl: plainText(0, 2048).optional(),
+    sourceUrl: plainText(0, 2048)
+      .refine(
+        (v) => {
+          if (!v) return true;
+          try {
+            const u = new URL(v);
+            return u.protocol === "http:" || u.protocol === "https:";
+          } catch {
+            return false;
+          }
+        },
+        { message: "Enter a valid http(s) source URL, or leave it empty." },
+      )
+      .optional(),
     publicationDate: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.")
@@ -115,6 +128,10 @@ export interface RelatedEntry {
   reviewedWording: string;
   evidenceUrl?: string;
   note?: string;
+  /** M2 source-comparison fields. */
+  finding?: string;
+  explanation?: string;
+  differences?: string[];
 }
 
 export interface CheckResult {
@@ -135,7 +152,11 @@ export interface CheckResult {
   prominentWarning?: string;
   /** News only: Supported | Contradicted | Mixed | Unverified | Conflicting sources */
   verdict?: string;
+  /** News only, machine-readable status (M2 contract). */
+  verificationStatus?: string;
   related?: RelatedEntry[];
+  /** Alias of `related` in the M2 example contract (same entries). */
+  relatedClaims?: RelatedEntry[];
   /** Kind-specific, already-redacted display details. */
   details?: Record<string, string | string[] | number | boolean | undefined>;
   /** Demo transparency: which data source answered. */

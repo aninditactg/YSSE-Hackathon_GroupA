@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import type { CheckResult } from "../../lib/contracts/schemas";
+import styles from "./news.module.css";
+import { RelatedNews } from "./RelatedNews";
+import { SourceComparison } from "./SourceComparison";
+
+const STATUS_CLASS: Record<string, string> = {
+  supported: styles.statusSupported,
+  contradicted: styles.statusContradicted,
+  mixed: styles.statusMixed,
+  unverified: styles.statusUnverified,
+  "conflicting-sources": styles.statusConflicting,
+};
+
+/**
+ * Verification result presentation (module spec §3/§9): verdict banner,
+ * risk explanation, signal breakdown, recommended action, source
+ * comparison, related news and the Conscious Panel lesson link.
+ * Focus moves to the heading; the form stays for corrections (UX-01).
+ */
+export function NewsVerificationResult({
+  result,
+  submittedClaim,
+}: {
+  result: CheckResult;
+  submittedClaim: string;
+}) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [result]);
+
+  const status = result.verificationStatus ?? "unverified";
+  const bannerClass = STATUS_CLASS[status] ?? styles.statusUnverified;
+  const riskExplanation =
+    typeof result.details?.riskExplanation === "string"
+      ? result.details.riskExplanation
+      : undefined;
+
+  return (
+    <section className={styles.panel} aria-label="Verification result">
+      <div className={`${styles.verdictBanner} ${bannerClass}`}>
+        <h2 ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>
+          {result.verdict ?? result.bandLabel}
+        </h2>
+        <div className={styles.scoreRow}>
+          {result.score === null ? (
+            <span className={styles.scoreBadge} aria-label="No numeric score">
+              —
+            </span>
+          ) : (
+            <span className={styles.scoreBadge}>{result.score}</span>
+          )}
+          <strong>{result.bandLabel}</strong>
+          <span className={styles.meta}>
+            Coverage: {result.coverage} · Rule set {result.ruleVersion} · Reviewed
+            reference date {result.referenceDate}
+          </span>
+        </div>
+        {riskExplanation && <p style={{ marginBottom: 0 }}>{riskExplanation}</p>}
+      </div>
+
+      {result.signals.length > 0 ? (
+        <ul className={styles.signalList}>
+          {result.signals.map((s) => (
+            <li key={s.id}>
+              <strong>
+                {s.id} (+{s.points})
+              </strong>{" "}
+              — {s.reason}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          No risk signal was applied. A missing or conflicting verdict is shown
+          without a numeric score — never guess from similar wording alone.
+        </p>
+      )}
+
+      <div className={styles.actionBox}>
+        <strong>Recommended action:</strong> {result.action}
+      </div>
+
+      <SourceComparison submittedClaim={submittedClaim} entries={result.related ?? []} />
+      <RelatedNews entries={result.related ?? []} />
+
+      <p>
+        <Link className={styles.lessonLink} href={`/learn#${result.lesson}`}>
+          Practice this in the Conscious Panel
+        </Link>
+      </p>
+      <p className={styles.meta}>
+        Scores summarise warning signs in the information you provided; they are
+        not probabilities and not proof of truth or falsity. Data source:{" "}
+        {result.source === "fixtures"
+          ? "built-in fictional demo records"
+          : "MongoDB reviewed records"}
+        .
+      </p>
+    </section>
+  );
+}

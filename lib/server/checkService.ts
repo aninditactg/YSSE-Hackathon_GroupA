@@ -4,7 +4,7 @@ import type {
   CheckResult,
 } from "../contracts/schemas";
 import { evaluateDonation } from "../rules/donation";
-import { evaluateNews } from "../rules/news";
+import { verifyNews } from "./news.service";
 import { evaluateSocial } from "../rules/social";
 import { evaluateLink, LinkValidationError } from "../rules/link";
 import { evaluateApp } from "../rules/app";
@@ -16,7 +16,6 @@ import {
   getDonationComparison,
   getLinkReferenceData,
   getSocialDirectory,
-  searchNews,
 } from "./repositories";
 import { isMongoConfigured } from "./mongodb";
 
@@ -85,20 +84,25 @@ export async function runCheck(input: CheckRequest): Promise<CheckResult> {
     }
 
     case "news": {
-      const { exactEligible, candidates } = await searchNews({
+      // M2 handler (lib/server/news.service.ts), registered in this shared
+      // dispatcher — the only change to shared code for the news module.
+      const out = await verifyNews({
         claim: input.claim,
         publicationDate: input.publicationDate,
+        sourceUrl: input.sourceUrl,
       });
-      const out = evaluateNews({ claim: input.claim }, exactEligible, candidates);
       return buildResult({
         kind: "news",
         signals: out.signals,
         skipped: [],
         evaluable: out.evaluable,
         verdict: out.verdict,
+        verificationStatus: out.verificationStatus,
         related: out.related,
+        relatedClaims: out.related,
         lesson: out.evaluable ? "check-news-claims" : GENERAL_LESSON,
         action: out.action,
+        details: { riskExplanation: out.riskExplanation },
       });
     }
 

@@ -1,4 +1,5 @@
 import { REFERENCE_DATE } from "../rules/scoring";
+import { NEWS_REFERENCES } from "./newsReferences";
 
 /**
  * Fictional demo fixtures (SRS §01.3, §13). Small curated dataset — its size
@@ -70,59 +71,8 @@ export const CAMPAIGN_FIXTURES: CampaignFixture[] = [
   },
 ];
 
-export type NewsFinding = "supported" | "contradicted" | "mixed";
-
-export interface NewsFixture {
-  id: string;
-  claim: string;
-  finding: NewsFinding;
-  publisher: string;
-  evidenceUrl: string;
-  /** Qualifier. A verdict requires a compatible date when supplied. */
-  effectiveDate?: string;
-  place?: string;
-  reviewedAt: string;
-}
-
-export const NEWS_FIXTURES: NewsFixture[] = [
-  {
-    id: "demo-news-metro",
-    claim: "Metro rail services in Dhaka will stop completely from Monday",
-    finding: "contradicted",
-    publisher: "Demo Fact Desk (fictional)",
-    evidenceUrl: "https://example.com/fact-checks/metro-monday",
-    place: "Dhaka",
-    reviewedAt: "2026-12-18",
-  },
-  {
-    id: "demo-news-university",
-    claim: "Dhaka University will remain closed on 8 July due to flooding",
-    finding: "supported",
-    publisher: "Demo University Notice (fictional)",
-    evidenceUrl: "https://example.com/notices/university-8-july",
-    effectiveDate: "2026-07-08",
-    place: "Dhaka",
-    reviewedAt: "2026-12-18",
-  },
-  {
-    id: "demo-news-busfare-a",
-    claim: "The bus fare in Dhaka is 20 taka on every route",
-    finding: "supported",
-    publisher: "Demo Transport Post (fictional)",
-    evidenceUrl: "https://example.com/news/bus-fare-route",
-    place: "Dhaka",
-    reviewedAt: "2026-12-18",
-  },
-  {
-    id: "demo-news-busfare-b",
-    claim: "The bus fare in Dhaka is 20 taka on every route",
-    finding: "contradicted",
-    publisher: "Demo City Watch (fictional)",
-    evidenceUrl: "https://example.com/news/bus-fare-city-watch",
-    place: "Dhaka",
-    reviewedAt: "2026-12-18",
-  },
-];
+/** Back-compat alias: the M2 dataset now lives in newsReferences.ts (33 records). */
+export const NEWS_FIXTURES = NEWS_REFERENCES;
 
 export interface SocialDirectoryFixture {
   platform: string;

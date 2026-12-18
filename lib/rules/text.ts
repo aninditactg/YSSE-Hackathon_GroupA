@@ -1,7 +1,7 @@
 /** Pure text helpers shared by rule modules (SRS §15 matching defaults). */
 
 export function normalizeText(value: string): string {
-  return value
+  return convertBengaliDigits(value)
     .normalize("NFC")
     .toLowerCase()
     .replace(/\s+/g, " ")

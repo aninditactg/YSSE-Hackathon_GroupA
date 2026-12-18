@@ -148,6 +148,45 @@ Bands: 0–19 Few signals · 20–49 Caution · 50–69 Elevated · 70–100 Hig
 no score = Insufficient evidence. Scores are capped at 100, never added
 across modules, and unavailable data never earns points.
 
+## Module M2 — Fake News Detection & Claim Verification (owner: Rabbi)
+
+Branch: `feature/m2-news-verification` → merged to `main`.
+
+- **Page:** `/news` — `components/news/` (form with character counter,
+  Verify/Clear/Try-an-Example cycling 6 samples, loading skeleton, retry
+  state, result with verdict banner, risk explanation, recommended action,
+  source comparison with date/location/number differences, up to 3 related
+  records, Conscious Panel lesson link). Scoped Chocolate & Sky Blue theme
+  in `components/news/news.module.css`; global styles untouched.
+- **Backend:** shared `POST /api/checks` dispatcher (`kind: "news"`, owned
+  by Istiak Ashan) now routes to `lib/server/news.service.ts`
+  (`verifyNews`, injectable repository for tests). Rules in
+  `lib/rules/news.ts`: Unicode/Bengali-digit normalization, exact matching,
+  Jaccard ≥ 0.50 related suggestions only, compatible date/place/subject +
+  active/unexpired gating, N1 70 / N2 35 / N3 0, conflicting/unverified →
+  score `null`. Response adds `verificationStatus` + `relatedClaims`
+  alongside the shared contract fields.
+- **Data:** `lib/data/newsReferences.ts` — 33 fictional records (EN/Bangla/
+  Banglish; education, university, scholarship, employment, public service,
+  technology, financial, emergency, social rumors; supported/contradicted/
+  mixed, one expired, one conflicting pair). Seed into MongoDB `references`
+  with `npm run seed` (upsert by `referenceId`, safe to re-run). Without
+  `MONGODB_URI` the page runs on these fixtures; with it, `searchNews`
+  queries Atlas and excludes expired records. DB failure → 503, never a
+  verdict.
+- **Samples to try:** metro contradiction, scholarship supported, 9-July
+  unverified, bus-fare conflicting, বাংলা metro supported, Banglish
+  admission (৩০ digits).
+- **Tests:** `tests/news/` (normalization/similarity + all 15 spec
+  scenarios). Run `npm test`.
+- **Integration notes / limitations:** no Tailwind (project uses
+  `app/globals.css` tokens; adding Tailwind is a global-UI decision for
+  Efaz). Nayem's URL helper is not yet in the repo, so http(s) `sourceUrl`
+  validation lives in the Zod schema + `news.service`. Atlas execution of
+  the seed needs real credentials — code paths are implemented and the
+  fixture path is what tests/smoke tests exercise. Scoring stays in the
+  shared engine (`lib/rules/scoring.ts`); M2 only emits N1/N2/N3 signals.
+
 ## Member handover — who works on what
 
 Work on a **feature branch** (`feature/<name>-<task>`) and open a PR into
