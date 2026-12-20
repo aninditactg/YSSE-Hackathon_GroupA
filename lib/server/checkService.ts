@@ -1,14 +1,10 @@
-import type {
-  Band,
-  CheckRequest,
-  CheckResult,
-} from "../contracts/schemas";
+import type { CheckRequest, CheckResult } from "../contracts/schemas";
 import { evaluateDonation } from "../rules/donation";
 import { verifyNews } from "./news.service";
-import { evaluateSocial } from "../rules/social";
+import { evaluateSocial, normalizePlatform } from "../rules/social";
 import { evaluateLink, LinkValidationError } from "../rules/link";
 import { evaluateApp } from "../rules/app";
-import { BAND_ACTIONS, BAND_LABELS, REFERENCE_DATE, bandForScore, totalPoints } from "../rules/scoring";
+import { calculateRisk } from "../rules/scoring";
 import { normalizePhoneBD } from "../rules/text";
 import { ApiError } from "./errors";
 import {
@@ -28,18 +24,17 @@ function buildResult(
   },
 ): CheckResult {
   const { evaluable, action, ...rest } = partial;
-  const score = evaluable ? totalPoints(rest.signals) : null;
-  const band: Band = score === null ? "insufficient" : bandForScore(score);
+  const risk = calculateRisk({
+    kind: rest.kind,
+    signals: rest.signals,
+    skipped: rest.skipped,
+    evaluable,
+    action,
+  });
   return {
     ...rest,
-    score,
-    band,
-    bandLabel: BAND_LABELS[band],
-    coverage: rest.skipped.length > 0 ? "partial" : "full",
-    ruleVersion: "v1",
-    referenceDate: REFERENCE_DATE,
+    ...risk,
     source: isMongoConfigured() ? "mongodb" : "fixtures",
-    action: action ?? BAND_ACTIONS[band],
   };
 }
 
@@ -107,14 +102,15 @@ export async function runCheck(input: CheckRequest): Promise<CheckResult> {
     }
 
     case "social": {
+      const platform = normalizePlatform(input.platform);
       const directory = await getSocialDirectory({
-        platform: input.platform,
+        platform,
         claimedOrganization: input.claimedOrganization,
       });
       const out = evaluateSocial(
         {
           handle: input.handle,
-          platform: input.platform,
+          platform,
           claimedOrganization: input.claimedOrganization,
           message: input.message,
         },
@@ -124,7 +120,7 @@ export async function runCheck(input: CheckRequest): Promise<CheckResult> {
         kind: "social",
         signals: out.signals,
         skipped: out.skipped,
-        evaluable: true,
+        evaluable: directory !== null || out.signals.length > 0,
         prominentWarning: out.prominentWarning,
         lesson: out.signals.length > 0 ? "check-social-messages" : GENERAL_LESSON,
         details: out.details,

@@ -79,20 +79,116 @@ export interface SocialDirectoryFixture {
   organizationNormalized: string;
   organizationDisplay: string;
   expectedHandle: string;
+  kind: "social-directory";
+  matchKey: string;
+  context: string;
+  reviewerId: string;
+  status: "active" | "inactive" | "expired";
+  reviewedAt: string;
+  expiresAt?: string | null;
+  version: number;
 }
 
 export const SOCIAL_DIRECTORY: SocialDirectoryFixture[] = [
   {
     platform: "facebook",
     organizationNormalized: "campusaid",
-    organizationDisplay: "CampusAid",
+    organizationDisplay: "CampusAid (fictional demo organization)",
     expectedHandle: "@CampusAid",
+    kind: "social-directory",
+    matchKey: "facebook:campusaid",
+    context: "CampusAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-18",
+    expiresAt: "2027-12-31",
+    version: 1,
   },
   {
     platform: "instagram",
     organizationNormalized: "campusaid",
-    organizationDisplay: "CampusAid",
+    organizationDisplay: "CampusAid (fictional demo organization)",
     expectedHandle: "@campusaid.official",
+    kind: "social-directory",
+    matchKey: "instagram:campusaid",
+    context: "CampusAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-18",
+    expiresAt: "2027-12-31",
+    version: 1,
+  },
+  {
+    platform: "x",
+    organizationNormalized: "careerbridge",
+    organizationDisplay: "CareerBridge (fictional demo organization)",
+    expectedHandle: "@CareerBridge",
+    kind: "social-directory",
+    matchKey: "x:careerbridge",
+    context: "CareerBridge (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-18",
+    expiresAt: "2027-12-31",
+    version: 1,
+  },
+];
+
+export const TEST_SOCIAL_DIRECTORY_FIXTURES: SocialDirectoryFixture[] = [
+  {
+    platform: "facebook",
+    organizationNormalized: "expiredaid",
+    organizationDisplay: "ExpiredAid (fictional demo organization)",
+    expectedHandle: "@ExpiredAid",
+    kind: "social-directory",
+    matchKey: "facebook:expiredaid",
+    context: "ExpiredAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-01",
+    expiresAt: "2026-12-19",
+    version: 1,
+  },
+  {
+    platform: "facebook",
+    organizationNormalized: "inactiveaid",
+    organizationDisplay: "InactiveAid (fictional demo organization)",
+    expectedHandle: "@InactiveAid",
+    kind: "social-directory",
+    matchKey: "facebook:inactiveaid",
+    context: "InactiveAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "inactive",
+    reviewedAt: "2026-12-18",
+    expiresAt: "2099-12-31",
+    version: 1,
+  },
+  {
+    platform: "facebook",
+    organizationNormalized: "nullaid",
+    organizationDisplay: "NullExpiryAid (fictional demo organization)",
+    expectedHandle: "@NullExpiryAid",
+    kind: "social-directory",
+    matchKey: "facebook:nullaid",
+    context: "NullExpiryAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-18",
+    expiresAt: null,
+    version: 1,
+  },
+  {
+    platform: "facebook",
+    organizationNormalized: "absentaid",
+    organizationDisplay: "AbsentExpiryAid (fictional demo organization)",
+    expectedHandle: "@AbsentExpiryAid",
+    kind: "social-directory",
+    matchKey: "facebook:absentaid",
+    context: "AbsentExpiryAid (fictional demo organization)",
+    reviewerId: "demo-reviewer",
+    status: "active",
+    reviewedAt: "2026-12-18",
+    version: 1,
   },
 ];
 
