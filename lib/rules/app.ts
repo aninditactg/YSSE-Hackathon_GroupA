@@ -34,6 +34,12 @@ export function evaluateApp(input: AppRequest, ref: AppReferenceData): AppRuleOu
     installSource: input.installSource,
     fileExamined: false,
     note: "The app file itself has not been examined; only the details you entered were compared with reviewed listings.",
+    // What remains unknown (APP-04): all of these are self-reported inputs.
+    unverified: [
+      "The installation file, its contents and its behaviour were not downloaded, opened or scanned.",
+      "Install source and reported permissions come from you; they were not independently confirmed.",
+      "A matching app name alone never establishes that this file is safe.",
+    ],
   };
   if (input.packageId) details.packageId = input.packageId;
   if (input.permissions?.length) {

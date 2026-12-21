@@ -10,6 +10,7 @@ import { evaluateLink, LinkValidationError } from "../rules/link";
 import { evaluateApp } from "../rules/app";
 import { BAND_ACTIONS, BAND_LABELS, REFERENCE_DATE, bandForScore, totalPoints } from "../rules/scoring";
 import { normalizePhoneBD } from "../rules/text";
+import { isValidSubmittedUrl } from "../rules/url";
 import { ApiError } from "./errors";
 import {
   getAppReferenceData,
@@ -170,6 +171,15 @@ export async function runCheck(input: CheckRequest): Promise<CheckResult> {
           "INCOMPLETE_APP",
           "Provide a package ID or store link, or pick a known install source, so this app can be checked.",
           [{ path: "installSource", message: "Add a package ID / store link or a known install source." }],
+        );
+      }
+      // M4: reuse the shared URL parser for app store links too (no fetch).
+      if (input.storeUrl && !isValidSubmittedUrl(input.storeUrl)) {
+        throw new ApiError(
+          400,
+          "INVALID_STORE_URL",
+          "Enter a complete http(s) store URL without a password, or leave it empty.",
+          [{ path: "storeUrl", message: "Use a plain http(s) URL with no embedded credentials." }],
         );
       }
       const ref = await getAppReferenceData({
