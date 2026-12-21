@@ -1,39 +1,59 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import Link from "next/link";
+import { Suspense, type ReactNode } from "react";
+import { connection } from "next/server";
 import { SiteHeader } from "../components/SiteHeader";
+import { SiteFooter } from "../components/SiteFooter";
 import { SessionDashboardProvider } from "../components/SessionDashboard";
-import { REFERENCE_DATE_LABEL } from "../lib/data/fixtures";
+import { ScanProvider } from "../components/ScanContext";
+import { getDashboardSummary } from "../lib/server/dashboard";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Detectify — check before you act",
+  title: "Detectify — Check Before You Act",
   description:
-    "A decision aid for people in Bangladesh who want to check a donation appeal, a news claim, a social post, a link or an app before acting.",
+    "Check suspicious donation appeals, news claims, social profiles, links and applications before taking action.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+async function DashboardFooter() {
+  await connection();
+
+  const summary = await getDashboardSummary().catch(() => null);
+
+  return (
+    <SiteFooter
+      referenceDate={summary?.referenceDate ?? null}
+    />
+  );
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const demoMode = process.env.DEMO_MODE !== "false";
+
   return (
     <html lang="en">
       <body>
         <SessionDashboardProvider>
-          <SiteHeader />
-          {demoMode && (
-            <p className="demo-banner" role="note">
-              <strong>Demo mode:</strong> all records are fictional. Reviewed
-              reference data dated {REFERENCE_DATE_LABEL}. Scores are warning
-              signals, not proof of fraud or safety.
-            </p>
-          )}
-          {children}
-          <footer className="site-footer">
-            Detectify v1.0 · Rule set v1 · Reference date {REFERENCE_DATE_LABEL}
-            <br />
-            <Link href="/history">History (P1)</Link>
-            <Link href="/reports">Reports (P1)</Link>
-            <Link href="/admin">Admin (P1)</Link>
-          </footer>
+          <ScanProvider>
+            <SiteHeader />
+
+            {demoMode && (
+              <p className="demo-banner" role="note">
+                <strong>Demo mode:</strong> All records are fictional.
+                Scores indicate potential warning signals and do not
+                establish fraud or safety.
+              </p>
+            )}
+
+            {children}
+
+            <Suspense fallback={<SiteFooter referenceDate={null} />}>
+              <DashboardFooter />
+            </Suspense>
+          </ScanProvider>
         </SessionDashboardProvider>
       </body>
     </html>

@@ -20,6 +20,7 @@
     "next": "15",
     "react": "19",
     "react-dom": "19",
+    "three": "^0.188.0",
     "tldts": "6",
     "zod": "3"
   },
@@ -27,6 +28,7 @@
     "@types/node": "22",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "@types/three": "^0.187.0",
     "tsx": "4",
     "typescript": "5",
     "vitest": "3"

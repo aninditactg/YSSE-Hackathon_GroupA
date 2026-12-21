@@ -1,7 +1,13 @@
 import Link from "next/link";
-import { FIXTURE_COUNTS } from "../../lib/data/fixtures";
+import { getDashboardSummary } from "../../lib/server/dashboard";
 import { SessionSummary } from "../../components/SessionDashboard";
-
+import Fingerprint3D from "../../components/Fingerprint3D";
+import styles from "../../components/HomeDashboard.module.css";
+import ScannerTabs from "../../components/ScannerTabs";
+import DonationCheckForm from "../../components/DonationCheckForm";
+import SocialCheckForm from "../../components/SocialCheckForm";
+import ScanStatus from "../../components/ScanStatus";
+import DashboardRetry from "../../components/DashboardRetry";
 const CHECKS = [
   {
     href: "/donation",
@@ -30,63 +36,381 @@ const CHECKS = [
   },
 ];
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const dashboardData = await getDashboardSummary()
+  .catch(() => null);
+
+const databaseError = dashboardData === null;
+
+const FIXTURE_COUNTS = dashboardData ?? {
+  campaigns: "N/A",
+  newsReferences: "N/A",
+  socialDirectory: "N/A",
+  linkWarnings: "N/A",
+  knownApps: "N/A",
+  referenceDate: "Unavailable",
+  dataSource: "unavailable",
+};
+  const statistics = [
+    {
+      label: "Reviewed campaigns",
+      value: FIXTURE_COUNTS.campaigns,
+    },
+    {
+      label: "News references",
+      value: FIXTURE_COUNTS.newsReferences,
+    },
+    {
+      label: "Social profiles",
+      value: FIXTURE_COUNTS.socialDirectory,
+    },
+    {
+      label: "Known applications",
+      value: FIXTURE_COUNTS.knownApps,
+    },
+  ];
+
+  const steps = [
+    {
+      number: "01",
+      title: "Choose a check",
+      description:
+        "Select a donation appeal, news claim, social profile, link or application.",
+    },
+    {
+      number: "02",
+      title: "Inspect the evidence",
+      description:
+        "Detectify compares your information with reviewed records and identifies warning signals.",
+    },
+    {
+      number: "03",
+      title: "Make an informed decision",
+      description:
+        "Review the findings and verify important details independently before taking action.",
+    },
+  ];
+
   return (
-    <main className="container">
-      <h1>Check before you act</h1>
-      <p className="lede">
-        Detectify helps you inspect the evidence behind a donation appeal, a news
-        claim, a social post, a link or an app — before sending money or
-        forwarding it. Every result shows what triggered concern, what remains
-        unknown, and one useful next step. You make the final decision.
-      </p>
+    <main className={styles.dashboard}>
+      {/* Hero section */}
 
-      <div className="check-grid">
-        {CHECKS.map((c) => (
-          <Link key={c.href} href={c.href} className="check-card">
-            <strong>{c.title}</strong>
-            <p>{c.text}</p>
-            <span className="meta">Open check →</span>
-          </Link>
-        ))}
+      <section className={styles.hero}>
+        <div className={styles.container}>
+          <div className={styles.heroContent}>
+
+            {/* Left content */}
+
+            <div className={styles.heroLeft}>
+              <div className={styles.badge}>
+                <span className={styles.badgeDot} />
+                FRAUD & ANOMALY DETECTION
+              </div>
+
+              <h1 className={styles.heroTitle}>
+                Check before
+                <span className={styles.highlight}>
+                  you act.
+                </span>
+              </h1>
+
+              <p className={styles.heroDescription}>
+                Inspect suspicious links, donation appeals,
+                news claims, social profiles and applications
+                before sharing information or sending money.
+              </p>
+
+              <div className={styles.heroActions}>
+                <Link
+                  href="#smart-scanner"
+                  className={styles.primaryButton}
+                >
+                  Start Scanning
+                  <span aria-hidden="true">→</span>
+                </Link>
+
+                <a
+                  href="#how-it-works"
+                  className={styles.secondaryButton}
+                >
+                  How It Works
+                </a>
+              </div>
+            </div>
+
+            {/* 3D Fingerprint */}
+
+            <div className={styles.heroRight}>
+              <div className={styles.fingerprintWrapper}>
+                <div className={styles.fingerprintRing} />
+
+                <Fingerprint3D />
+
+                <ScanStatus />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.container}>
+
+        {/* Dashboard statistics */}
+{databaseError && <DashboardRetry />}
+        <section
+          className={styles.statsSection}
+          aria-label="Demo reference statistics"
+        >
+          <div className={styles.statsGrid}>
+            {statistics.map((item) => (
+              <article
+                key={item.label}
+                className={styles.statCard}
+              >
+                <span className={styles.statValue}>
+                  {item.value}
+                </span>
+
+                <span className={styles.statLabel}>
+                  {item.label}
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+{/* Interactive Smart Scanner */}
+
+<ScannerTabs
+  donationForm={<DonationCheckForm />}
+  socialForm={<SocialCheckForm />}
+/>
+        {/* Detection services */}
+
+        <section
+          className={styles.featuresSection}
+          id="scanner"
+        >
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>
+              What would you like to check?
+            </h2>
+
+            <p className={styles.sectionDescription}>
+              Choose a tool to explore potential warning
+              signals and supporting evidence.
+            </p>
+          </div>
+
+          <div className={styles.featureGrid}>
+            {CHECKS.map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={styles.featureCard}
+              >
+                <div
+                  className={styles.featureIcon}
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+
+                <h3 className={styles.featureTitle}>
+                  {item.title}
+                </h3>
+
+                <p className={styles.featureDescription}>
+                  {item.text}
+                </p>
+
+                <span className={styles.featureLink}>
+                  Explore →
+                </span>
+              </Link>
+            ))}
+
+            <a
+              href="#scan-history"
+              className={styles.featureCard}
+            >
+              <div
+                className={styles.featureIcon}
+                aria-hidden="true"
+              >
+                06
+              </div>
+
+              <h3 className={styles.featureTitle}>
+                Session Overview
+              </h3>
+
+              <p className={styles.featureDescription}>
+                View your completed checks and risk
+                distribution during your current visit.
+              </p>
+
+              <span className={styles.featureLink}>
+                View summary →
+              </span>
+            </a>
+          </div>
+        </section>
+
+        {/* Guest dashboard */}
+
+        <section
+          className={styles.historySection}
+          id="scan-history"
+          aria-label="Guest session summary"
+        >
+          <div className={styles.historyCard}>
+            <SessionSummary />
+          </div>
+        </section>
+
+        {/* How it works */}
+
+        <section
+          className={styles.howItWorks}
+          id="how-it-works"
+        >
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>
+              How it works
+            </h2>
+
+            <p className={styles.sectionDescription}>
+              Three simple steps to make more informed
+              digital decisions.
+            </p>
+          </div>
+
+          <div className={styles.stepsGrid}>
+            {steps.map((step) => (
+              <article
+                key={step.number}
+                className={styles.stepCard}
+              >
+                <div className={styles.stepNumber}>
+                  {step.number}
+                </div>
+
+                <h3>{step.title}</h3>
+
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Sample result */}
+
+        <section className={styles.historySection}>
+          <div className={styles.historyCard}>
+            <h2 className={styles.sectionTitle}>
+              Example of a risk assessment
+            </h2>
+
+            <p className={styles.sectionDescription}>
+              A fictional donation campaign reuses a
+              previously reviewed story and shares a payment
+              number with unrelated beneficiaries.
+            </p>
+
+            <p>
+              <strong>
+                D1 (30) + D2 (20) = 50 — Elevated
+              </strong>
+            </p>
+
+            <p className={styles.sectionDescription}>
+              This score highlights warning signals.
+              Independent verification is recommended.
+            </p>
+
+            <p>
+              <Link
+                href="/donation"
+                className={styles.featureLink}
+              >
+                Try the donation example →
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* Reference data */}
+
+        <section className={styles.historySection}>
+          <div className={styles.historyCard}>
+            <h2 className={styles.sectionTitle}>
+              Reference data overview
+            </h2>
+
+            <p className={styles.sectionDescription}>
+              This demonstration uses a curated fictional
+              dataset for educational purposes.
+            </p>
+
+            <div style={{ overflowX: "auto" }}>
+              <table className="scope-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Collection</th>
+                    <th scope="col">Records</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>Reviewed campaigns</td>
+                    <td>{FIXTURE_COUNTS.campaigns}</td>
+                  </tr>
+
+                  <tr>
+                    <td>News references</td>
+                    <td>{FIXTURE_COUNTS.newsReferences}</td>
+                  </tr>
+
+                  <tr>
+                    <td>Social directory entries</td>
+                    <td>{FIXTURE_COUNTS.socialDirectory}</td>
+                  </tr>
+
+                  <tr>
+                    <td>Link warning hosts</td>
+                    <td>{FIXTURE_COUNTS.linkWarnings}</td>
+                  </tr>
+
+                  <tr>
+                    <td>Known applications</td>
+                    <td>{FIXTURE_COUNTS.knownApps}</td>
+                  </tr>
+
+                  <tr>
+                    <td>Reference date</td>
+                    <td>{FIXTURE_COUNTS.referenceDate}</td>
+                  </tr>
+                  <tr>
+  <td>Data Source</td>
+  <td>
+    {databaseError
+  ? "Unavailable"
+  : FIXTURE_COUNTS.dataSource === "mongodb"
+    ? "MongoDB Atlas"
+    : "Demo Fixtures"}
+  </td>
+</tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
       </div>
-
-      <SessionSummary />
-
-      <section className="card" aria-label="Sample result">
-        <h2 style={{ marginTop: 0 }}>Sample result (fictional)</h2>
-        <p>
-          An appeal reuses a previously reviewed story under a different name, and
-          its payment number appears under two unrelated beneficiaries:{" "}
-          <strong>D1 (30) + D2 (20) = 50 — Elevated.</strong> No other person’s
-          name or full payment number is shown. Try it yourself on the{" "}
-          <Link href="/donation">donation page</Link> with “Use sample data”.
-        </p>
-      </section>
-
-      <section aria-label="Reference data scope">
-        <h2>Scope of the reference data</h2>
-        <p className="meta">
-          Small curated fictional dataset for the demo. Size and date are visible
-          to judges, as required by the specification.
-        </p>
-        <table className="scope-table">
-          <thead>
-            <tr>
-              <th>Collection</th>
-              <th>Records</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Reviewed campaigns (donation)</td><td>{FIXTURE_COUNTS.campaigns}</td></tr>
-            <tr><td>Reviewed news references</td><td>{FIXTURE_COUNTS.newsReferences}</td></tr>
-            <tr><td>Social directory entries</td><td>{FIXTURE_COUNTS.socialDirectory}</td></tr>
-            <tr><td>Link warning hosts</td><td>{FIXTURE_COUNTS.linkWarnings}</td></tr>
-            <tr><td>Known app listings</td><td>{FIXTURE_COUNTS.knownApps}</td></tr>
-            <tr><td>Reference date</td><td>{FIXTURE_COUNTS.referenceDate}</td></tr>
-          </tbody>
-        </table>
-      </section>
     </main>
   );
 }

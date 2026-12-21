@@ -3,10 +3,12 @@
 import { useCallback, useState } from "react";
 import type { CheckResult } from "../lib/contracts/schemas";
 import { useSessionDashboard } from "./SessionDashboard";
+import { useScan } from "./ScanContext";
 
 /** Shared submit/error/result state for all five check forms (UX-01). */
 export function useCheck() {
   const { record } = useSessionDashboard();
+  const { startScan, stopScan } = useScan();
   const [result, setResult] = useState<CheckResult | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -15,6 +17,7 @@ export function useCheck() {
   const submit = useCallback(
     async (payload: unknown) => {
       setLoading(true);
+      startScan();
       setErrorMessage(null);
       setFieldErrors({});
       try {
@@ -44,10 +47,11 @@ export function useCheck() {
         setResult(null);
         setErrorMessage("Verification unavailable. Try again.");
       } finally {
-        setLoading(false);
-      }
+  setLoading(false);
+  stopScan();
+}
     },
-    [record],
+   [record, startScan, stopScan],
   );
 
   const clear = useCallback(() => {
