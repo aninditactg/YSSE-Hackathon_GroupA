@@ -65,7 +65,7 @@ decision — Detectify never claims definitive truth or safety.
 | Donation | `/donation` | Story reuse (D2), shared payment number (D1), payment pressure (D3) vs reviewed campaigns | P0 integrated |
 | **News — M2** | `/news` | Claim vs reviewed references; Supported / Contradicted / Mixed / Unverified / Conflicting; source comparison + related news | **Complete** |
 | Social trust | `/social` | Handle vs reviewed directory, code-request / urgency / advance-fee detection incl. Bangla & Banglish | P0 integrated |
-| Risk Zone | `/risk-zone` | Link host inspection (never fetched) + app publisher/package comparison (never installed) | P0 integrated |
+| **Risk Zone — M4** | `/risk-zone` | Link host inspection (never fetched) + app publisher/package comparison (never installed) | **Complete** |
 | Conscious Panel | `/learn` | One lesson per check + 5 practice scenarios with first-attempt scoring | P0 integrated |
 | Guest dashboard | `/` | Session-only check counts (in memory), inconclusive shown separately | P0 integrated |
 | History · Reports · Admin | `/history` `/reports` `/admin` | Saved results, moderation, appeals | P1 pilot (scaffolded) |
@@ -179,12 +179,14 @@ app/(public)/            Pages — / /donation /news /social /risk-zone /learn (
 app/api/checks/          POST /api/checks (dispatcher, kind: ...) · lessons · P1 stubs
 components/              Shared UI — forms, ResultCard, guest dashboard, header
 components/news/         M2 news components + Chocolate & Sky Blue module CSS
+components/risk-zone/    M4 inspected-destination & unknowns panels (scoped CSS module)
 lib/contracts/           Zod schemas + shared result/error types
 lib/rules/               Pure signal rules — donation · news · social · link · app · scoring
+lib/rules/url.ts         M4 shared typed URL parser/evidence sanitizer (all user links)
 lib/server/              Mongo client (Al Amin) · news.service (M2) · repositories · HMAC · rate limit
 lib/data/                Fictional fixtures · 33 news records · lessons & quiz · samples
 scripts/seed.ts          Repeatable Mongo seed (idempotent upserts + indexes)
-tests/                   Acceptance T01–T07 + tests/news/ (M2 spec scenarios)
+tests/                   Acceptance T01–T07 + tests/news/ (M2) + tests/risk-zone/ (M4)
 ```
 
 ---
@@ -246,8 +248,76 @@ never duplicates). **Try:** metro contradiction · scholarship supported ·
 
 **Limitations:** global theme migration (Tailwind etc.) belongs to Efaz —
 M2 keeps a scoped palette until then; Atlas seed execution needs real
-credentials (fixture path is what tests exercise); URL validation sits in
-the schema/service until Nayem's shared helper lands.
+credentials (fixture path is what tests exercise). Source URLs can now use
+Nayem's shared parser (`lib/rules/url.ts`) for the same scheme/credential
+rules and sanitized evidence tokens.
+
+---
+
+## Module M4 — Risk Zone (Nayem)
+
+Branch `feature/m4-risk-zone` · owner Nayem · reviewer **Istiak Ashan**
+(integration) · SRS LNK-01–04, APP-01–04, T04–T05.
+
+**Frontend** (`/risk-zone`): keyboard-accessible Link / App tabs, labeled
+inputs, sample + clear buttons, inline validation, focus-to-result, and a
+scoped CSS module (`components/risk-zone/`) using palette tokens only.
+
+- **Link:** pasted URLs render as inert text; the result shows the actual
+  host, readable registrable domain, ASCII/punycode host, transport and the
+  warning reasons. Query strings, fragments and credentials are stripped from
+  every evidence token.
+- **App:** platform, claimed publisher, install source, optional package ID /
+  store URL / user-reported permissions plus unsolicited-install and
+  remote-control questions. The result lists what remains unknown, and a
+  clickable official listing appears **only** when it comes from the reviewed
+  directory. The file is never downloaded, installed or scanned.
+
+**Backend:** `POST /api/checks` (`kind: "link" | "app"`) → repositories →
+pure rules in `lib/rules/link.ts` and `lib/rules/app.ts`. Nothing fetches,
+expands a redirect, or accepts an executable upload. Unknown hosts with no
+flags and unknown apps with no observed behaviour return `null` (Insufficient
+evidence), never a guessed number.
+
+**Shared URL helper** (`lib/rules/url.ts`) — one typed parser for every
+user-supplied link:
+
+```ts
+import { parseSubmittedUrl, extractSubmittedUrls } from "../lib/rules/url";
+
+const link = parseSubmittedUrl(raw); // throws UrlValidationError
+link.safeDisplayUrl;  // "https://offer.example/scholarship" (query/fragment gone)
+link.hostname;        // ASCII host, no credentials/port
+extractSubmittedUrls(message); // inert tokens for Social / News, never opened
+```
+
+Used by the Link rules, the App store-URL check, and offered to Rabbi
+(News source URL) and Istiak (Social profile URL / extracted message links).
+`lib/rules/link.ts` re-exports `parseLink` and `LinkValidationError` so
+existing imports keep working.
+
+**Fixtures** (all fictional; stable IDs also written by `npm run seed`):
+
+| ID | Record | Demonstrates |
+|---|---|---|
+| `M4-LINK-01` | `offer.example` | L1 = 70 (High) |
+| `M4-LINK-02` | `bit.ly` etc. | L3 = 10, destination unresolved |
+| `M4-LINK-03` | protected labels (`bkash`, `nagad`, `facebook`) | L2 = 25 lookalike |
+| `M4-LINK-04` | approved domains (`bkash.com` …) | 0, explicitly *not* a safety verdict |
+| `M4-APP-01` | CampusAid reviewed listing | Publisher / package comparison |
+| `M4-APP-02` | different publisher + unsolicited installer | A1 + A2 = 60 (Elevated) |
+| `M4-APP-03` | `com.example.fakewallet` | A4 = 70 |
+
+**Tests:** `tests/risk-zone/link.test.ts` (10) and `tests/risk-zone/app.test.ts`
+(6) cover the parser, every L1–L4 / A1–A4 signal, the 400/error paths, redacted
+evidence, and a `fetch` spy that fails the test if *any* submitted host is
+contacted. All 60 project tests pass; `npm run typecheck` passes.
+
+**Handoff / PR notes:** routes `/risk-zone`; fixture IDs above; screenshots
+to be attached at 360 px and 1,280 px from preview. Istiak reproduces the
+warning (listed host / publisher mismatch) and the benign-unknown case
+(unknown host / unknown app) before sign-off. Node runtime only; no secrets
+or user inputs in logs/responses.
 
 ---
 

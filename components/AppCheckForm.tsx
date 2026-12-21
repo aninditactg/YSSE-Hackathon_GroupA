@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Field, FormActions, FormError } from "./FormBits";
 import { ResultCard } from "./ResultCard";
+import { RiskZoneDetails } from "./risk-zone/RiskZoneDetails";
 import { useCheck } from "./useCheck";
 import { SAMPLES } from "../lib/data/samples";
 
@@ -102,7 +103,12 @@ export function AppCheckForm() {
         onClear={reset}
       />
       <FormError message={errorMessage} />
-      {result && <ResultCard result={result} />}
+      {result && (
+        <>
+          <ResultCard result={result} />
+          <RiskZoneDetails result={result} />
+        </>
+      )}
     </form>
   );
 }

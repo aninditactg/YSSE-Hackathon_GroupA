@@ -151,6 +151,32 @@ export const KNOWN_APPS: AppFixture[] = [
 /** Reviewed package warnings (A4, 70 pts). Fictional package IDs. */
 export const APP_WARNING_PACKAGES = ["com.example.fakewallet"];
 
+/**
+ * Stable M4 fixture IDs used in the seed documents, PR notes and tests.
+ * All values are fictional demo records — no real hosts, apps or people.
+ */
+export const M4_FIXTURE_IDS = {
+  linkWarning: "M4-LINK-01", // offer.example — L1 (70)
+  linkShortener: "M4-LINK-02", // bit.ly, tinyurl.com, cutt.ly, s.id — L3 (10)
+  protectedBrand: "M4-LINK-03", // bkash / nagad / facebook — L2 (25)
+  approvedDomain: "M4-LINK-04", // bkash.com etc. — reviewed, no points
+  knownApp: "M4-APP-01", // CampusAid — reviewed listing
+  mismatchedApp: "M4-APP-02", // different publisher + package (A1 + A2 = 60)
+  warnedPackage: "M4-APP-03", // com.example.fakewallet — A4 (70)
+} as const;
+
+/** The mismatched-listing demo case (T05), kept beside the other M4 fixtures. */
+export const APP_MISMATCH_EXAMPLE = {
+  fixtureId: M4_FIXTURE_IDS.mismatchedApp,
+  appName: "CampusAid",
+  claimedPublisher: "CampusAid Help Desk",
+  platform: "android",
+  installSource: "external-file",
+  packageId: "com.campusaid.help",
+  unsolicitedExternalInstall: true,
+  remoteControlRequest: false,
+} as const;
+
 export const FIXTURE_COUNTS = {
   campaigns: CAMPAIGN_FIXTURES.length,
   newsReferences: NEWS_FIXTURES.length,

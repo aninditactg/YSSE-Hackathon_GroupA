@@ -12,6 +12,7 @@ import {
   KNOWN_APPS,
   LINK_SHORTENERS,
   LINK_WARNING_HOSTS,
+  M4_FIXTURE_IDS,
   PROTECTED_BRANDS,
   SOCIAL_DIRECTORY,
 } from "../lib/data/fixtures";
@@ -89,28 +90,50 @@ async function main() {
       expiresAt,
     });
   }
-  for (const host of LINK_WARNING_HOSTS) {
-    await upsertRef({ kind: "link-warning", matchKey: host, status: "active", expiresAt });
-  }
-  for (const host of LINK_SHORTENERS) {
-    await upsertRef({ kind: "link-shortener", matchKey: host, status: "active", expiresAt });
-  }
-  for (const brand of PROTECTED_BRANDS) {
+  // M4 fixtures — stable IDs are written to the documents for PR/handoff
+  // traceability. Upsert keys stay unchanged, so re-running creates no duplicates.
+  for (const [index, host] of LINK_WARNING_HOSTS.entries()) {
     await upsertRef({
-      kind: "brand",
-      matchKey: brand.label,
-      protectedDomain: brand.domain,
+      kind: "link-warning",
+      matchKey: host,
+      fixtureId: index === 0 ? M4_FIXTURE_IDS.linkWarning : `${M4_FIXTURE_IDS.linkWarning}.${index + 1}`,
       status: "active",
       expiresAt,
     });
   }
-  for (const domain of APPROVED_DOMAINS) {
-    await upsertRef({ kind: "approved-domain", matchKey: domain, status: "active", expiresAt });
+  for (const [index, host] of LINK_SHORTENERS.entries()) {
+    await upsertRef({
+      kind: "link-shortener",
+      matchKey: host,
+      fixtureId: `${M4_FIXTURE_IDS.linkShortener}.${index + 1}`,
+      status: "active",
+      expiresAt,
+    });
   }
-  for (const app of KNOWN_APPS) {
+  for (const [index, brand] of PROTECTED_BRANDS.entries()) {
+    await upsertRef({
+      kind: "brand",
+      matchKey: brand.label,
+      protectedDomain: brand.domain,
+      fixtureId: `${M4_FIXTURE_IDS.protectedBrand}.${index + 1}`,
+      status: "active",
+      expiresAt,
+    });
+  }
+  for (const [index, domain] of APPROVED_DOMAINS.entries()) {
+    await upsertRef({
+      kind: "approved-domain",
+      matchKey: domain,
+      fixtureId: `${M4_FIXTURE_IDS.approvedDomain}.${index + 1}`,
+      status: "active",
+      expiresAt,
+    });
+  }
+  for (const [index, app] of KNOWN_APPS.entries()) {
     await upsertRef({
       kind: "app",
       matchKey: app.appNameNormalized,
+      fixtureId: index === 0 ? M4_FIXTURE_IDS.knownApp : `${M4_FIXTURE_IDS.knownApp}.${index + 1}`,
       appNameDisplay: app.appNameDisplay,
       publisher: app.publisher,
       platform: app.platform,
@@ -120,8 +143,14 @@ async function main() {
       expiresAt,
     });
   }
-  for (const pkg of APP_WARNING_PACKAGES) {
-    await upsertRef({ kind: "app-warning", matchKey: pkg, status: "active", expiresAt });
+  for (const [index, pkg] of APP_WARNING_PACKAGES.entries()) {
+    await upsertRef({
+      kind: "app-warning",
+      matchKey: pkg,
+      fixtureId: index === 0 ? M4_FIXTURE_IDS.warnedPackage : `${M4_FIXTURE_IDS.warnedPackage}.${index + 1}`,
+      status: "active",
+      expiresAt,
+    });
   }
   for (const campaign of CAMPAIGN_FIXTURES) {
     await campaigns.updateOne(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkRequestSchema } from "../lib/contracts/schemas";
+import { checkRequestSchema, parseHttpUrl } from "../lib/contracts/schemas";
 import { RAFI_STORY } from "../lib/data/fixtures";
 import {
   answerQuestion,
@@ -7,7 +7,7 @@ import {
   firstAttemptScore,
   QUIZ,
 } from "../lib/data/lessons";
-import { bandForScore, totalPoints } from "../lib/rules/scoring";
+import { bandForScore, clampScore, evaluateLinkRules, totalPoints } from "../lib/rules/scoring";
 import { normalizePhoneBD } from "../lib/rules/text";
 import { runCheck } from "../lib/server/checkService";
 
@@ -197,5 +197,25 @@ describe("T07 · education quiz", () => {
     progress = answerQuestion(progress, fifth.id, fifth.correctIndex, fifth.correctIndex);
     expect(firstAttemptScore(progress)).toBe(4);
     expect(firstAttemptScore(createQuizProgress())).toBe(0);
+  });
+});
+
+describe("shared URL validation and link rules", () => {
+  it("rejects non-http(s) schemes and malformed URLs", () => {
+    expect(parseHttpUrl("javascript:alert(1)")).toBeNull();
+    expect(parseHttpUrl("ftp://example.com")).toBeNull();
+    expect(parseHttpUrl("not a url")).toBeNull();
+  });
+
+  it("flags shorteners as unresolved L3 and numeric IP hosts as L4", () => {
+    const short = evaluateLinkRules("https://bit.ly/demo-link");
+    expect(short.valid).toBe(true);
+    expect(short.signals).toContain("L3");
+    expect(short.unresolved).toBe(true);
+    expect(clampScore(short.points)).toBe(10);
+
+    const numericIp = evaluateLinkRules("http://192.168.1.50/login");
+    expect(numericIp.signals).toContain("L4");
+    expect(clampScore(numericIp.points)).toBe(15);
   });
 });

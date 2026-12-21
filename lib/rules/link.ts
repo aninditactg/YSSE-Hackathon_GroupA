@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
-import { getDomain } from "tldts";
 import type { SignalHit } from "../contracts/schemas";
 import { editDistance } from "./text";
+import { parseSubmittedUrl, type ParsedUrl } from "./url";
 
 /** Link rules v1 (SRS §06, §08): L1 70 / L2 25 / L3 10 / L4 15. Never fetches the URL. */
 
@@ -12,40 +12,12 @@ export interface LinkReferenceData {
   approvedDomains: string[];
 }
 
-export class LinkValidationError extends Error {}
-
-export interface ParsedLink {
-  hostname: string;
-  registrableDomain: string;
-  asciiHostname: string;
-}
+/** Back-compat aliases: the implementation now lives in the shared helper. */
+export { UrlValidationError as LinkValidationError } from "./url";
+export type ParsedLink = ParsedUrl;
 
 export function parseLink(raw: string): ParsedLink {
-  if (raw.length > 2048) {
-    throw new LinkValidationError("URL is longer than 2,048 characters.");
-  }
-  if (/[\u0000-\u001F\u007F]/.test(raw)) {
-    throw new LinkValidationError("URL contains control characters.");
-  }
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw new LinkValidationError("Enter a complete absolute http(s) URL.");
-  }
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new LinkValidationError("Only http and https URLs can be checked.");
-  }
-  if (url.username || url.password) {
-    throw new LinkValidationError("URLs with embedded credentials are not accepted.");
-  }
-  if (!url.hostname) {
-    throw new LinkValidationError("The URL has no host name.");
-  }
-  // WHATWG URL gives the ASCII (punycode) hostname already.
-  const hostname = url.hostname.toLowerCase();
-  const registrableDomain = (getDomain(url.toString()) ?? hostname).toLowerCase();
-  return { hostname, registrableDomain, asciiHostname: hostname };
+  return parseSubmittedUrl(raw);
 }
 
 export interface LinkRuleOutput {
@@ -63,6 +35,11 @@ export function evaluateLink(rawUrl: string, ref: LinkReferenceData): LinkRuleOu
     hostname: parsed.hostname,
     registrableDomain: parsed.registrableDomain,
     asciiHostname: parsed.asciiHostname,
+    // Inert, redacted tokens for the "inspected destination" panel. Query
+    // strings and fragments never reach the result (LNK-01/NFR-05).
+    safeDisplayUrl: parsed.safeDisplayUrl,
+    evidenceHostPath: parsed.evidenceHostPath,
+    transport: parsed.scheme,
   };
 
   const isWarning = ref.warningHosts.includes(parsed.hostname);
@@ -106,7 +83,9 @@ export function evaluateLink(rawUrl: string, ref: LinkReferenceData): LinkRuleOu
     });
   }
 
-  if (isIP(parsed.hostname) !== 0) {
+  // WHATWG keeps IPv6 brackets in `hostname`; isIP() needs the bare address.
+  const bareHost = parsed.hostname.replace(/^\[|\]$/g, "");
+  if (isIP(bareHost) !== 0) {
     signals.push({
       id: "L4",
       points: 15,
@@ -118,6 +97,10 @@ export function evaluateLink(rawUrl: string, ref: LinkReferenceData): LinkRuleOu
   const unresolved = isShortener;
   details.unresolvedDestination = unresolved;
   details.knownClean = isApproved && !isWarning;
+  if (isApproved && !isWarning) {
+    details.verdictNote =
+      "This host appears on the approved list only. That is not a safety verdict — check the original sender independently.";
+  }
   details.note =
     "A secure (https) connection alone never means a site is safe. User links are shown as text and are never opened by this check.";
 
