@@ -8,9 +8,14 @@ import { UserGuide } from "../components/UserGuide";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Detectify — Check Before You Act",
+  title: "Detectify",
   description:
     "Check suspicious donation appeals, news claims, social profiles, links and applications before taking action.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
