@@ -40,12 +40,21 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  /* Relevant fraud-detection illustration (shield + fingerprint + network),
+     softened by a dark overlay so hero text stays readable (contrast). */
   background:
     radial-gradient(
       circle at 80% 45%,
       rgba(69, 182, 255, 0.22),
       transparent 36%
     ),
+    linear-gradient(
+      100deg,
+      rgba(7, 27, 50, 0.88) 0%,
+      rgba(7, 27, 50, 0.62) 46%,
+      rgba(16, 61, 92, 0.45) 100%
+    ),
+    url("/hero-bg.svg") center / cover no-repeat,
     linear-gradient(
       125deg,
       var(--hero-start),
