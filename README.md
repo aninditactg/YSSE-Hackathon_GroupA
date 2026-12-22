@@ -88,6 +88,66 @@ don't overwrite another member's area.
 
 ---
 
+## Contributions
+
+What each member shipped into `main` (from the git history). Module owners
+reviewed their own areas; integration and release management was done by
+Md Rabbi Miah.
+
+### Md Rabbi Miah (Shahed) — project lead & M2 owner
+
+- **Project foundation:** Next.js App Router + strict TypeScript scaffold,
+  shared Zod contracts, `POST /api/checks` and `/api/lessons` routes, the
+  MongoDB repository layer with fixture demo mode, the idempotent seed
+  script, Vitest setup and the SRS acceptance tests (T01–T07).
+- **M2 — Fake News Detection & Claim Verification (`/news`):** the news
+  verification rules (Unicode/Bengali-digit normalization, exact matching,
+  Jaccard ≥ 0.50 suggestions, date/place/subject gating, expired-record
+  exclusion, N1 70 / N2 35 / N3 0 with `null` for unverified and conflicting
+  sources), a 33-record English/Bangla/Banglish fictional dataset, MongoDB
+  queries, the `news.service` handler, the full `/news` UI (banner, form,
+  result, source comparison, related news, live coverage), the
+  multi-dimension "Trust signals" breakdown, and all 15 module test
+  scenarios plus live-search/API tests.
+- **Shared UI/UX:** navbar redesign (centered links, Scan Now, Bangla/English
+  and light/night toggles), brand logo mark, footer and hero redesigns,
+  animated score gauge used by every result view, flat 2D ambient background,
+  the Conscious Panel redesign and the voice + camera/PDF OCR input tools.
+- **Integration & releases:** merging member branches (M3 conflict
+  resolution), keeping `main` deployable, seeding the demo Atlas database.
+- **Docs & process:** README (setup, palettes, SRS details, contributions),
+  `AGENTS.md` conventions, PR template.
+
+### Md Abdulla Al Amin Shihab
+
+- **M1 Donation** checks with 13 automated tests (PR #1) and **M5 dashboard**
+  (3D fingerprint, smart scanner, session history, MongoDB statistics,
+  navigation) (PR #3). Also maintains MongoDB infrastructure and seed structure,
+  and merged PRs #1 and #3.
+
+### Nayem
+
+- **M4 Risk Zone** link and app checks, the shared URL parser/validation
+  (`lib/rules/url.ts`) and scoring helpers (PR #2).
+
+### Istiak Ashan
+
+- **M3 Social Media Trust** checks, the shared risk-scoring service
+  (`calculateRisk`, `RULE_WEIGHTS`) and dispatcher hardening, with route,
+  reference and social test suites.
+
+### Anindita Barua
+
+- Initial repository commit (project base). Owns Conscious Panel, lessons
+  and deployment per the module split.
+
+### Efaz
+
+- Owns global UI components, the dashboard and Three.js. Coordinate before
+  changing shared visual components.
+
+---
+
 ## Color palettes
 
 > **Rule for everyone:** use the CSS variables — never raw hex in components.
