@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import type { CheckResult } from "../../lib/contracts/schemas";
 import styles from "./news.module.css";
+import { ScoreGauge } from "../ScoreGauge";
 import { RelatedNews } from "./RelatedNews";
 import { SourceComparison } from "./SourceComparison";
 
@@ -46,20 +47,11 @@ export function NewsVerificationResult({
         <h2 ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>
           {result.verdict ?? result.bandLabel}
         </h2>
-        <div className={styles.scoreRow}>
-          {result.score === null ? (
-            <span className={styles.scoreBadge} aria-label="No numeric score">
-              —
-            </span>
-          ) : (
-            <span className={styles.scoreBadge}>{result.score}</span>
-          )}
-          <strong>{result.bandLabel}</strong>
-          <span className={styles.meta}>
-            Coverage: {result.coverage} · Rule set {result.ruleVersion} · Reviewed
-            reference date {result.referenceDate}
-          </span>
-        </div>
+        <ScoreGauge score={result.score} band={result.band} bandLabel={result.bandLabel} />
+        <p className={styles.meta} style={{ marginTop: 8 }}>
+          Coverage: {result.coverage} · Rule set {result.ruleVersion} · Reviewed
+          reference date {result.referenceDate}
+        </p>
         {riskExplanation && <p style={{ marginBottom: 0 }}>{riskExplanation}</p>}
       </div>
 
@@ -71,6 +63,12 @@ export function NewsVerificationResult({
                 {s.id} (+{s.points})
               </strong>{" "}
               — {s.reason}
+              <span className="signalBar" aria-hidden="true">
+                <span
+                  className="signalBarFill"
+                  style={{ width: `${Math.min(100, s.points)}%` }}
+                />
+              </span>
             </li>
           ))}
         </ul>

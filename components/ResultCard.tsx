@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { CheckResult } from "../lib/contracts/schemas";
+import { ScoreGauge } from "./ScoreGauge";
 
 /**
  * Shared result view (UX-01, RSK-01/02): score or explicit "no score",
@@ -64,27 +65,19 @@ export function ResultCard({ result }: { result: CheckResult }) {
         </p>
       )}
 
-      <div className="result-score">
-        {result.score === null ? (
-          <span
-            className="score-badge"
-            aria-label={isSocial ? "Insufficient evidence: no numeric score" : "No numeric score"}
-          >
-            —
-          </span>
-        ) : (
-          <span className="score-badge">{result.score}</span>
-        )}
-        <strong className="band-label">
-          {isSocial && result.score === null ? "Insufficient evidence" : result.bandLabel}
-        </strong>
-        <span className="meta">
-          Coverage: {isSocial
-            ? result.coverage === "partial" ? "Partial" : "Full"
-            : result.coverage} · Rule set {result.ruleVersion} · Compared
-          against reviewed records dated {result.referenceDate}
-        </span>
-      </div>
+      <ScoreGauge
+        score={result.score}
+        band={result.band}
+        bandLabel={
+          isSocial && result.score === null ? "Insufficient evidence" : result.bandLabel
+        }
+      />
+      <p className="meta" style={{ marginTop: 8 }}>
+        Coverage: {isSocial
+          ? result.coverage === "partial" ? "Partial" : "Full"
+          : result.coverage} · Rule set {result.ruleVersion} · Compared
+        against reviewed records dated {result.referenceDate}
+      </p>
 
       {isSocial && (
         <div className="social-result-details">
@@ -158,6 +151,12 @@ export function ResultCard({ result }: { result: CheckResult }) {
                   ? <mark className="evidence-mark">{s.evidence}</mark>
                   : <span className="evidence">{s.evidence}</span>
               )}
+              <span className="signalBar" aria-hidden="true">
+                <span
+                  className="signalBarFill"
+                  style={{ width: `${Math.min(100, s.points)}%` }}
+                />
+              </span>
             </li>
           ))}
         </ul>
