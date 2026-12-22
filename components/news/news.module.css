@@ -254,3 +254,156 @@
 .diffList li { margin-bottom: 4px; }
 
 .lessonLink { font-weight: 700; }
+
+/* Banner + interactive form enhancements */
+.banner {
+  border-radius: 18px;
+  overflow: hidden;
+  color: #f8f7f4;
+  padding: 34px 30px;
+  margin: 22px 0 6px;
+  background:
+    linear-gradient(100deg, rgba(53, 37, 31, 0.93), rgba(53, 37, 31, 0.6)),
+    url("/hero-bg.jpg") center / cover no-repeat;
+  box-shadow: 0 14px 34px rgba(53, 37, 31, 0.22);
+}
+
+.bannerBadge {
+  display: inline-block;
+  background: #bbdcf9;
+  color: #35251f;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.bannerTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  margin: 12px 0 8px;
+}
+
+.bannerText {
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.65;
+  color: #e8d8c5;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.chipLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mocha);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.sampleChip {
+  border: 1px solid var(--almond);
+  background: #fff;
+  color: var(--chocolate);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font: inherit;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.sampleChip:hover {
+  background: var(--sky);
+  border-color: var(--mocha);
+  transform: translateY(-1px);
+}
+
+.sampleChip:active {
+  transform: scale(0.97);
+}
+
+.counterRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.counterTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--almond);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.counterFill {
+  height: 100%;
+  background: var(--mocha);
+  border-radius: 999px;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.counterFillNear { background: #b54708; }
+.counterFillOver { background: #b42318; }
+
+.langBadge {
+  background: var(--sky);
+  color: var(--chocolate);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.counterRow .counter {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .twoCol { grid-template-columns: 1fr; }
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--almond);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: var(--mocha);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { NEWS_SAMPLES } from "../../lib/data/newsReferences";
 import { useCheck } from "../useCheck";
 import styles from "./news.module.css";
@@ -47,15 +47,42 @@ export function NewsVerificationForm() {
     clear();
   };
 
-  const loadExample = () => {
-    const sample = NEWS_SAMPLES[sampleIndex.current % NEWS_SAMPLES.length];
-    sampleIndex.current += 1;
+  const loadSample = (sample: (typeof NEWS_SAMPLES)[number]) => {
     setClaim(sample.claim);
     setPublicationDate(sample.publicationDate ?? "");
     setSourceUrl("");
+    setSubmittedClaim("");
+    clear();
+  };
+
+  const loadExample = () => {
+    const sample = NEWS_SAMPLES[sampleIndex.current % NEWS_SAMPLES.length];
+    sampleIndex.current += 1;
+    loadSample(sample);
   };
 
   const tooShort = claim.trim().length > 0 && claim.trim().length < MIN_LENGTH;
+
+  /** Live language hint from the claim text (Bangla script / Banglish / English). */
+  const detectedLang = useMemo(() => {
+    const text = claim.trim();
+    if (!text) return null;
+    if (/[\u0980-\u09FF]/.test(text)) return "Bangla";
+    const words = text.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    const banglishMarkers = [
+      "er", "theke", "hobe", "koro", "kori", "ache", "nei", "taka",
+      "kalke", "paben", "click", "din", "jan", "na", "hobe",
+    ];
+    return words.some((w) => banglishMarkers.includes(w)) ? "Banglish" : "English";
+  }, [claim]);
+
+  const counterPct = Math.min(100, (claim.length / MAX_LENGTH) * 100);
+  const counterFillClass =
+    claim.length > MAX_LENGTH * 0.95
+      ? styles.counterFillOver
+      : claim.length > MAX_LENGTH * 0.8
+        ? styles.counterFillNear
+        : "";
 
   return (
     <div className={styles.shell}>
@@ -70,6 +97,19 @@ export function NewsVerificationForm() {
               Bangla or Banglish. Numbers, dates and negations matter — keep
               them exactly as published.
             </p>
+            <div className={styles.chipRow} aria-label="Sample claims">
+              <span className={styles.chipLabel}>Try a sample:</span>
+              {NEWS_SAMPLES.map((sample) => (
+                <button
+                  key={sample.label}
+                  type="button"
+                  className={styles.sampleChip}
+                  onClick={() => loadSample(sample)}
+                >
+                  {sample.label}
+                </button>
+              ))}
+            </div>
             <textarea
               id="news-claim"
               className={styles.textarea}
@@ -77,14 +117,26 @@ export function NewsVerificationForm() {
               onChange={(e) => setClaim(e.target.value)}
               required
               aria-describedby="news-claim-counter"
+              placeholder="Paste a headline or claim here…"
             />
-            <p
-              id="news-claim-counter"
-              className={`${styles.counter} ${tooShort ? styles.counterWarn : ""}`}
-            >
-              {claim.length} / {MAX_LENGTH} characters
-              {tooShort ? ` — enter at least ${MIN_LENGTH}` : ""}
-            </p>
+            <div className={styles.counterRow}>
+              <div className={styles.counterTrack} aria-hidden="true">
+                <div
+                  className={`${styles.counterFill} ${counterFillClass}`}
+                  style={{ width: `${counterPct}%` }}
+                />
+              </div>
+              {detectedLang && (
+                <span className={styles.langBadge}>Detected: {detectedLang}</span>
+              )}
+              <p
+                id="news-claim-counter"
+                className={`${styles.counter} ${tooShort ? styles.counterWarn : ""}`}
+              >
+                {claim.length} / {MAX_LENGTH} characters
+                {tooShort ? ` — enter at least ${MIN_LENGTH}` : ""}
+              </p>
+            </div>
             {fieldErrors.claim && (
               <p className={styles.fieldError} role="alert">
                 {fieldErrors.claim}
@@ -92,6 +144,7 @@ export function NewsVerificationForm() {
             )}
           </div>
 
+          <div className={styles.twoCol}>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="news-source-url">
               News source URL (optional)
@@ -136,6 +189,7 @@ export function NewsVerificationForm() {
               </p>
             )}
           </div>
+          </div>
 
           <div className={styles.actions}>
             <button type="submit" className={styles.btnPrimary} disabled={loading}>
@@ -147,6 +201,27 @@ export function NewsVerificationForm() {
             <button type="button" className={styles.btnSecondary} onClick={reset}>
               Clear Input
             </button>
+          </div>
+
+          <div className={styles.legendRow} aria-label="Possible verification results">
+            {(
+              [
+                ["Supported", "#027a48"],
+                ["Contradicted", "#b42318"],
+                ["Mixed", "#b54708"],
+                ["Unverified", "#806455"],
+                ["Conflicting sources", "#175cd3"],
+              ] as const
+            ).map(([label, color]) => (
+              <span key={label} className={styles.legendItem}>
+                <span
+                  className={styles.legendDot}
+                  style={{ background: color }}
+                  aria-hidden="true"
+                />
+                {label}
+              </span>
+            ))}
           </div>
 
           {loading && <NewsLoadingState />}
