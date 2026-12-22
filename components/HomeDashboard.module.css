@@ -200,7 +200,7 @@
 }
 
 /* =========================================
-   3D FINGERPRINT
+   VERIFICATION RESULT PREVIEW CARD
    ========================================= */
 
 .heroRight {
@@ -211,52 +211,138 @@
   min-width: 0;
 }
 
-.fingerprintWrapper {
-  position: relative;
+/* Professional verification-result preview card (replaces 3D fingerprint) */
+.previewCard {
   width: 100%;
   max-width: 440px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(3, 18, 36, 0.45);
+  padding: 20px 22px 16px;
+  color: var(--text-primary);
+  animation: previewIn 0.5s ease both;
+}
+
+@keyframes previewIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.previewIcon {
+  width: 42px;
+  height: 42px;
+  flex: none;
   display: grid;
   place-items: center;
-  isolation: isolate;
-  --teal: #83ddff;
+  border-radius: 12px;
+  background: var(--hero-end);
+  color: var(--accent);
 }
 
-.fingerprintWrapper::before {
-  content: "";
-  position: absolute;
-  width: 76%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgba(72, 190, 255, 0.15);
-  filter: blur(55px);
-  pointer-events: none;
-  z-index: -1;
+.previewHeadText strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.25;
 }
 
-.fingerprintRing {
-  position: absolute;
-  width: 92%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(145, 221, 255, 0.22);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
+.previewHeadText span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
 }
 
-.fingerprintRing::before {
-  content: "";
-  position: absolute;
-  inset: 20px;
-  border: 1px dashed rgba(145, 221, 255, 0.18);
-  border-radius: 50%;
+.previewLive {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #027a48;
 }
 
-.fingerprintRing::after {
-  content: "";
-  position: absolute;
-  inset: 42px;
-  border: 1px solid rgba(145, 221, 255, 0.1);
+.previewDot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  background: #12b76a;
+  animation: previewPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes previewPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.previewRow {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.previewRowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.previewInfo strong {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.previewInfo span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.previewScore {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.previewHigh { background: #fef3f2; color: #b42318; }
+.previewElevated { background: #fffaeb; color: #b54708; }
+.previewSupported { background: #ecfdf3; color: #027a48; }
+
+.previewMeter {
+  height: 6px;
+  margin-top: 10px;
+  background: #eaecf0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.previewMeterFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fillHigh { background: #f04438; }
+.fillElevated { background: #f79009; }
+.fillSupported { background: #12b76a; }
+
+.previewFoot {
+  margin: 0;
+  padding-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 .scanStatus {
@@ -669,7 +755,7 @@
     justify-content: center;
   }
 
-  .fingerprintWrapper {
+  .previewCard {
     max-width: 300px;
   }
 
@@ -752,7 +838,7 @@
     align-items: flex-start;
   }
 
-  .fingerprintWrapper {
+  .previewCard {
     max-width: 260px;
   }
 }

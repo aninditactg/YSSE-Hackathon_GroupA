@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { getDashboardSummary } from "../../lib/server/dashboard";
 import { SessionSummary } from "../../components/SessionDashboard";
-import Fingerprint3D from "../../components/Fingerprint3D";
 import styles from "../../components/HomeDashboard.module.css";
 import ScannerTabs from "../../components/ScannerTabs";
 import DonationCheckForm from "../../components/DonationCheckForm";
 import SocialCheckForm from "../../components/SocialCheckForm";
-import ScanStatus from "../../components/ScanStatus";
 import DashboardRetry from "../../components/DashboardRetry";
 const CHECKS = [
   {
@@ -135,15 +133,97 @@ const FIXTURE_COUNTS = dashboardData ?? {
               </div>
             </div>
 
-            {/* 3D Fingerprint */}
+            {/* Verification result preview */}
 
             <div className={styles.heroRight}>
-              <div className={styles.fingerprintWrapper}>
-                <div className={styles.fingerprintRing} />
+              <div
+                className={styles.previewCard}
+                role="img"
+                aria-label="Sample verification results: link check 70 High, donation appeal 50 Elevated, news claim supported with 0 points."
+              >
+                <div className={styles.previewHead} aria-hidden="true">
+                  <span className={styles.previewIcon}>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span className={styles.previewHeadText}>
+                    <strong>Live verification</strong>
+                    <span>Sample results · Demo data</span>
+                  </span>
+                  <span className={styles.previewLive}>
+                    <span className={styles.previewDot} />
+                    LIVE
+                  </span>
+                </div>
 
-                <Fingerprint3D />
+                <div className={styles.previewRow} aria-hidden="true">
+                  <div className={styles.previewRowTop}>
+                    <span className={styles.previewInfo}>
+                      <strong>Link check</strong>
+                      <span>offer.example — listed host</span>
+                    </span>
+                    <span className={`${styles.previewScore} ${styles.previewHigh}`}>
+                      70 · High
+                    </span>
+                  </div>
+                  <div className={styles.previewMeter}>
+                    <span
+                      className={`${styles.previewMeterFill} ${styles.fillHigh}`}
+                      style={{ width: "70%" }}
+                    />
+                  </div>
+                </div>
 
-                <ScanStatus />
+                <div className={styles.previewRow} aria-hidden="true">
+                  <div className={styles.previewRowTop}>
+                    <span className={styles.previewInfo}>
+                      <strong>Donation appeal</strong>
+                      <span>Signals D1 + D2 triggered</span>
+                    </span>
+                    <span className={`${styles.previewScore} ${styles.previewElevated}`}>
+                      50 · Elevated
+                    </span>
+                  </div>
+                  <div className={styles.previewMeter}>
+                    <span
+                      className={`${styles.previewMeterFill} ${styles.fillElevated}`}
+                      style={{ width: "50%" }}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.previewRow} aria-hidden="true">
+                  <div className={styles.previewRowTop}>
+                    <span className={styles.previewInfo}>
+                      <strong>News claim</strong>
+                      <span>Matches a reviewed source</span>
+                    </span>
+                    <span className={`${styles.previewScore} ${styles.previewSupported}`}>
+                      0 · Supported
+                    </span>
+                  </div>
+                  <div className={styles.previewMeter}>
+                    <span
+                      className={`${styles.previewMeterFill} ${styles.fillSupported}`}
+                      style={{ width: "4%" }}
+                    />
+                  </div>
+                </div>
+
+                <p className={styles.previewFoot}>
+                  Every result shows its evidence, coverage and one next step.
+                </p>
               </div>
             </div>
 
