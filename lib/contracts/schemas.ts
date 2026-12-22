@@ -14,6 +14,7 @@ const plainText = (min: number, max: number) =>
     .refine(noMarkup, { message: "Markup is not allowed in plain-text fields." });
 
 const platform = z.enum(["facebook", "instagram", "x", "youtube", "tiktok", "other"]);
+const socialPlatform = z.string().trim().toLowerCase().pipe(platform);
 const appPlatform = z.enum(["android", "ios", "other"]);
 const installSource = z.enum([
   "play-store",
@@ -64,7 +65,7 @@ const socialInput = z
   .object({
     kind: z.literal("social"),
     handle: plainText(1, 120),
-    platform,
+    platform: socialPlatform,
     claimedOrganization: plainText(0, 80).optional(),
     message: plainText(10, 2000),
   })
@@ -110,6 +111,25 @@ export type LinkRequest = z.infer<typeof linkInput>;
 export type AppRequest = z.infer<typeof appInput>;
 
 export type CheckKind = CheckRequest["kind"];
+
+export const referenceStatusSchema = z.enum(["active", "inactive", "expired"]);
+export const referenceRecordSchema = z
+  .object({
+    kind: z.string().min(1),
+    matchKey: z.string().min(1),
+    expectedHandle: z.string().optional(),
+    context: z.string().optional(),
+    finding: z.string().optional(),
+    evidenceUrl: z.string().optional(),
+    reviewerId: z.string().optional(),
+    status: referenceStatusSchema.optional(),
+    reviewedAt: z.union([z.string(), z.date()]).optional(),
+    expiresAt: z.union([z.string(), z.date(), z.null()]).optional(),
+    version: z.number().optional(),
+  })
+  .strict();
+
+export type ReferenceRecord = z.infer<typeof referenceRecordSchema>;
 
 /** Band labels (RSK-02). */
 export type Band = "few-signals" | "caution" | "elevated" | "high" | "insufficient";

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { checkRequestSchema, parseHttpUrl } from "../lib/contracts/schemas";
 import { RAFI_STORY } from "../lib/data/fixtures";
 import {
@@ -7,7 +7,7 @@ import {
   firstAttemptScore,
   QUIZ,
 } from "../lib/data/lessons";
-import { bandForScore, clampScore, evaluateLinkRules, totalPoints } from "../lib/rules/scoring";
+import { bandForScore, calculateRisk, clampScore, evaluateLinkRules, totalPoints } from "../lib/rules/scoring";
 import { normalizePhoneBD } from "../lib/rules/text";
 import { runCheck } from "../lib/server/checkService";
 
@@ -30,6 +30,90 @@ describe("T06 · risk bands and cap", () => {
         { id: "X1", points: 70, reason: "duplicate counts once" },
       ]),
     ).toBe(100);
+    expect(
+      totalPoints([{ id: "D1", points: 0, reason: "Configured weight wins." }]),
+    ).toBe(30);
+    expect(
+      totalPoints([
+        { id: "N2", points: 35, reason: "Mixed finding." },
+        { id: "N1", points: 70, reason: "Contradiction." },
+      ]),
+    ).toBe(35);
+  });
+
+  it("keeps unavailable evidence null rather than converting it to zero", () => {
+    const result = calculateRisk({
+      kind: "social",
+      signals: [],
+      skipped: ["S1"],
+      evaluable: false,
+    });
+
+    expect(result.score).toBeNull();
+    expect(result.band).toBe("insufficient");
+    expect(result.coverage).toBe("partial");
+  });
+});
+
+describe("shared score regression snapshot", () => {
+  it("preserves the current M1, M2 and M4 example scores", async () => {
+    vi.stubEnv("MONGODB_URI", "");
+    vi.stubEnv("MONGODB_DB", "");
+    let scores: [string, number | null][];
+    try {
+      const results = await Promise.all([
+        runCheck({
+          kind: "donation",
+          story: RAFI_STORY,
+          beneficiaryAlias: "Noor",
+          paymentNumber: "01712345678",
+        }),
+        runCheck({
+          kind: "news",
+          claim: "Metro rail services in Dhaka will stop completely from Monday",
+        }),
+        runCheck({ kind: "link", url: "https://offer.example/scholarship" }),
+        runCheck({ kind: "link", url: "https://bit.ly/abc123" }),
+        runCheck({
+          kind: "app",
+          appName: "CampusAid",
+          claimedPublisher: "CampusAid Help Desk",
+          platform: "android",
+          installSource: "external-file",
+          packageId: "com.campusaid.help",
+          unsolicitedExternalInstall: true,
+          remoteControlRequest: false,
+        }),
+      ]);
+      scores = results.map(({ kind, score }) => [kind, score]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+
+    expect(scores).toMatchInlineSnapshot(`
+      [
+        [
+          "donation",
+          50,
+        ],
+        [
+          "news",
+          70,
+        ],
+        [
+          "link",
+          70,
+        ],
+        [
+          "link",
+          10,
+        ],
+        [
+          "app",
+          60,
+        ],
+      ]
+    `);
   });
 });
 
@@ -131,6 +215,45 @@ describe("T03 · social", () => {
     });
     expect(safe.signals.map((s) => s.id)).not.toContain("S2");
     expect(safe.score).toBe(0);
+  });
+});
+
+describe("social evidence coverage", () => {
+  it("returns zero only when a matching directory entry was checked", async () => {
+    const result = await runCheck({
+      kind: "social",
+      handle: "@CampusAid",
+      platform: "facebook",
+      claimedOrganization: "CampusAid",
+      message: "A normal note about the community event.",
+    });
+
+    expect(result.score).toBe(0);
+    expect(result.band).toBe("few-signals");
+    expect(result.coverage).toBe("full");
+  });
+
+  it("keeps unknown identity inconclusive unless a message signal fires", async () => {
+    const unknownClean = await runCheck({
+      kind: "social",
+      handle: "@UnknownSender",
+      platform: "facebook",
+      claimedOrganization: "Unknown Organization",
+      message: "A normal note about the community event.",
+    });
+    expect(unknownClean.score).toBeNull();
+    expect(unknownClean.band).toBe("insufficient");
+    expect(unknownClean.coverage).toBe("partial");
+
+    const unknownWarning = await runCheck({
+      kind: "social",
+      handle: "@UnknownSender",
+      platform: "facebook",
+      claimedOrganization: "Unknown Organization",
+      message: "Please send the OTP code to verify your scholarship.",
+    });
+    expect(unknownWarning.score).toBe(40);
+    expect(unknownWarning.coverage).toBe("partial");
   });
 });
 

@@ -83,11 +83,12 @@ async function main() {
       kind: "social-directory",
       matchKey: `${entry.platform}:${entry.organizationNormalized}`,
       expectedHandle: entry.expectedHandle,
-      context: entry.organizationDisplay,
-      reviewerId: "demo-reviewer",
-      status: "active",
-      reviewedAt: new Date(),
-      expiresAt,
+      context: entry.context,
+      reviewerId: entry.reviewerId,
+      status: entry.status,
+      reviewedAt: new Date(entry.reviewedAt),
+      version: entry.version,
+      ...(entry.expiresAt ? { expiresAt: new Date(entry.expiresAt) } : {}),
     });
   }
   // M4 fixtures — stable IDs are written to the documents for PR/handoff

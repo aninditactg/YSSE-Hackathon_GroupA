@@ -29,12 +29,16 @@ export default function SocialPage() {
   };
 
   return (
-    <main className="container">
+    <main className="container social-check">
       <h1>Social media trust</h1>
       <p className="lede">
         Assess one specific interaction. Popularity, language, photo or a
         verification badge never determine trustworthiness here. Please remove
         personal data from the message before pasting it.
+      </p>
+      <p className="hint" role="note">
+        Personal-data reminder: remove OTP values, phone numbers, account numbers,
+        and other identifying details before pasting a message.
       </p>
       <form onSubmit={onSubmit} noValidate>
         <div className="card">
