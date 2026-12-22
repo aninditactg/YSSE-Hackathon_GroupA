@@ -104,11 +104,6 @@ const FIXTURE_COUNTS = dashboardData ?? {
             {/* Left content */}
 
             <div className={styles.heroLeft}>
-              <div className={styles.badge}>
-                <span className={styles.badgeDot} />
-                FRAUD & ANOMALY DETECTION
-              </div>
-
               <h1 className={styles.heroTitle}>
                 Check before
                 <span className={styles.highlight}>
