@@ -177,7 +177,7 @@ export default function SocialCheckForm() {
             />
             <ImageTextCapture
               onText={(t) => setMessage((prev) => (prev ? `${prev}\n${t}` : t))}
-              label="Read from photo"
+              label="Read from image / PDF"
             />
           </div>
         </Field>

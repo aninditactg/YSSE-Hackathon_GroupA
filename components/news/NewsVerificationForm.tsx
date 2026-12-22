@@ -129,7 +129,7 @@ export function NewsVerificationForm() {
               />
               <ImageTextCapture
                 onText={(t) => setClaim((prev) => (prev ? `${prev}\n${t}` : t))}
-                label="Read from photo"
+                label="Read from image / PDF"
               />
             </div>
             <div className={styles.counterRow}>

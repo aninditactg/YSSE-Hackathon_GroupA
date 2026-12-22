@@ -20,7 +20,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 export function ImageTextCapture({
   onText,
-  label = "Scan from image",
+  label = "Read from image / PDF",
 }: {
   onText: (text: string) => void;
   label?: string;

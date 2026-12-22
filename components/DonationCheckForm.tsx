@@ -113,7 +113,7 @@ export default function DonationCheckForm() {
             />
             <ImageTextCapture
               onText={(t) => setStory((prev) => (prev ? `${prev}\n${t}` : t))}
-              label="Read from photo"
+              label="Read from image / PDF"
             />
           </div>
         </Field>
