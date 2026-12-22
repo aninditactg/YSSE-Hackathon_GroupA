@@ -31,22 +31,12 @@ export default function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  const demoMode = process.env.DEMO_MODE !== "false";
-
   return (
     <html lang="en">
       <body>
         <SessionDashboardProvider>
           <ScanProvider>
             <SiteHeader />
-
-            {demoMode && (
-              <p className="demo-banner" role="note">
-                <strong>Demo mode:</strong> All records are fictional.
-                Scores indicate potential warning signals and do not
-                establish fraud or safety.
-              </p>
-            )}
 
             {children}
 
