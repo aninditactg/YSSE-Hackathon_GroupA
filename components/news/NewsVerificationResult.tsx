@@ -7,6 +7,7 @@ import styles from "./news.module.css";
 import { ScoreGauge } from "../ScoreGauge";
 import { RelatedNews } from "./RelatedNews";
 import { SourceComparison } from "./SourceComparison";
+import { LiveCoverage } from "./LiveCoverage";
 
 const STATUS_CLASS: Record<string, string> = {
   supported: styles.statusSupported,
@@ -121,6 +122,8 @@ export function NewsVerificationResult({
 
       <SourceComparison submittedClaim={submittedClaim} entries={result.related ?? []} />
       <RelatedNews entries={result.related ?? []} />
+
+      <LiveCoverage key={submittedClaim} claim={submittedClaim} />
 
       <p>
         <Link className={styles.lessonLink} href={`/learn#${result.lesson}`}>

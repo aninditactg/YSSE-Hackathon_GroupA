@@ -244,7 +244,15 @@ Seed to Atlas with `npm run seed` (upsert by `referenceId` — re-running
 never duplicates). **Try:** metro contradiction · scholarship supported ·
 9-July unverified · bus-fare conflicting · বাংলা metro · Banglish admission.
 
-**Tests:** `tests/news/` covers all 15 module scenarios.
+**Live coverage (real search):** `GET /api/news/live?claim=…` searches the
+public Google News RSS feed server-side (no API key) for real coverage of
+the claim and returns up to 5 real articles. These are clearly labelled
+"not reviewed" and never change the verdict or score; a keyed news API can
+replace the feed behind the same route contract. Only the fixed feed host
+is fetched — user-submitted URLs never are.
+
+**Tests:** `tests/news/` covers all 15 module scenarios, live-search
+parsing/dedupe/unavailable behaviour and the `/api/checks` news contract.
 
 **Limitations:** global theme migration (Tailwind etc.) belongs to Efaz —
 M2 keeps a scoped palette until then; Atlas seed execution needs real
