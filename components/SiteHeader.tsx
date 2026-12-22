@@ -111,20 +111,8 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <span className="logo-box">
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="" width="38" height="38" />
           </span>
 
           <span className="brand-content">
@@ -361,13 +349,17 @@ export function SiteHeader() {
           width: 46px;
           height: 46px;
           border-radius: 14px;
-          background: linear-gradient(
-            145deg,
-            #a4e7ff,
-            #58c7ef
-          );
+          background: #ffffff;
+          overflow: hidden;
           color: #071b32;
           box-shadow: 0 4px 20px rgba(83, 197, 255, 0.2);
+        }
+
+        .logo-box img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          padding: 4px;
         }
 
         .brand-content {
