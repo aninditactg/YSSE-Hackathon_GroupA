@@ -10,6 +10,9 @@ import {
 
 import { ResultCard } from "./ResultCard";
 import { useCheck } from "./useCheck";
+import { VoiceButton } from "./input/VoiceButton";
+import { ImageTextCapture } from "./input/ImageTextCapture";
+import toolStyles from "./input/inputTools.module.css";
 import { SAMPLES } from "../lib/data/samples";
 
 const PLATFORMS = [
@@ -167,6 +170,16 @@ export default function SocialCheckForm() {
             rows={5}
             required
           />
+          <div className={toolStyles.toolRow}>
+            <VoiceButton
+              onText={(t) => setMessage((prev) => (prev ? `${prev} ${t}` : t))}
+              label="Speak the message"
+            />
+            <ImageTextCapture
+              onText={(t) => setMessage((prev) => (prev ? `${prev}\n${t}` : t))}
+              label="Read from photo"
+            />
+          </div>
         </Field>
 
         <FormActions

@@ -10,6 +10,9 @@ import {
 
 import { ResultCard } from "./ResultCard";
 import { useCheck } from "./useCheck";
+import { VoiceButton } from "./input/VoiceButton";
+import { ImageTextCapture } from "./input/ImageTextCapture";
+import toolStyles from "./input/inputTools.module.css";
 import { SAMPLES } from "../lib/data/samples";
 
 export default function DonationCheckForm() {
@@ -103,6 +106,16 @@ export default function DonationCheckForm() {
             rows={5}
             required
           />
+          <div className={toolStyles.toolRow}>
+            <VoiceButton
+              onText={(t) => setStory((prev) => (prev ? `${prev} ${t}` : t))}
+              label="Speak the appeal"
+            />
+            <ImageTextCapture
+              onText={(t) => setStory((prev) => (prev ? `${prev}\n${t}` : t))}
+              label="Read from photo"
+            />
+          </div>
         </Field>
 
         <Field

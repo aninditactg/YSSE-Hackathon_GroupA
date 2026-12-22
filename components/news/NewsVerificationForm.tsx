@@ -3,6 +3,9 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { NEWS_SAMPLES } from "../../lib/data/newsReferences";
 import { useCheck } from "../useCheck";
+import { VoiceButton } from "../input/VoiceButton";
+import { ImageTextCapture } from "../input/ImageTextCapture";
+import toolStyles from "../input/inputTools.module.css";
 import styles from "./news.module.css";
 import { NewsLoadingState } from "./NewsLoadingState";
 import { NewsVerificationResult } from "./NewsVerificationResult";
@@ -119,6 +122,16 @@ export function NewsVerificationForm() {
               aria-describedby="news-claim-counter"
               placeholder="Paste a headline or claim here…"
             />
+            <div className={toolStyles.toolRow}>
+              <VoiceButton
+                onText={(t) => setClaim((prev) => (prev ? `${prev} ${t}` : t))}
+                label="Speak the claim"
+              />
+              <ImageTextCapture
+                onText={(t) => setClaim((prev) => (prev ? `${prev}\n${t}` : t))}
+                label="Read from photo"
+              />
+            </div>
             <div className={styles.counterRow}>
               <div className={styles.counterTrack} aria-hidden="true">
                 <div

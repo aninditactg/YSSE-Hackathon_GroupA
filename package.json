@@ -20,6 +20,7 @@
     "next": "15",
     "react": "19",
     "react-dom": "19",
+    "tesseract.js": "^7.0.0",
     "three": "^0.188.0",
     "tldts": "6",
     "zod": "3"
