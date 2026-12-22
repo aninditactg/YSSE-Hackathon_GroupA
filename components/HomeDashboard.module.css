@@ -50,11 +50,11 @@
     ),
     linear-gradient(
       100deg,
-      rgba(7, 27, 50, 0.88) 0%,
-      rgba(7, 27, 50, 0.62) 46%,
-      rgba(16, 61, 92, 0.45) 100%
+      rgba(7, 27, 50, 0.92) 0%,
+      rgba(7, 27, 50, 0.78) 46%,
+      rgba(16, 61, 92, 0.58) 100%
     ),
-    url("/hero-bg.svg") center / cover no-repeat,
+    url("/hero-bg.jpg") center / cover no-repeat,
     linear-gradient(
       125deg,
       var(--hero-start),
