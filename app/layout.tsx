@@ -4,6 +4,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { SessionDashboardProvider } from "../components/SessionDashboard";
 import { ScanProvider } from "../components/ScanContext";
+import { UserGuide } from "../components/UserGuide";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
         <SessionDashboardProvider>
           <ScanProvider>
             <SiteHeader />
+            <UserGuide />
 
             {children}
 

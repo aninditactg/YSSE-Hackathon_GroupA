@@ -1063,6 +1063,132 @@ html[data-theme="light"] .footer-column h2 {
   color: var(--muted);
 }
 
+/* First-visit user guide overlay */
+.guideBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(7, 27, 50, 0.62);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: dtFadeIn 0.25s ease both;
+}
+
+.guideCard {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 30px 28px 22px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(3, 18, 36, 0.45);
+  animation: dtScaleIn 0.35s ease both;
+}
+
+.guideLogo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.guideTitle {
+  margin: 14px 0 8px;
+  font-size: 24px;
+}
+
+.guideIntro {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+
+.guideSteps {
+  list-style: none;
+  text-align: left;
+  margin: 22px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.guideStep {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.guideStepNumber {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.guideStep strong {
+  display: block;
+  font-size: 15px;
+}
+
+.guideStepText {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.guideActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.guideStart {
+  flex: 1;
+  background: var(--teal);
+  color: #ffffff;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.guideStart:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+}
+
+.guideSkip {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 13px 20px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guideNote {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* Per-signal contribution bars */
 .signalBar {
   display: block;

@@ -898,6 +898,107 @@
 }
 
 /* =========================================
+   SCAN STACK — fanned mini result cards
+   ========================================= */
+
+.scanStackWrap {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.scanStack {
+  position: relative;
+  height: 214px;
+}
+
+.scanStack:hover .scanPos1 {
+  transform: rotate(8deg) translate(84px, 24px) scale(0.94);
+}
+
+.scanStack:hover .scanPos2 {
+  transform: rotate(-8deg) translate(-84px, 28px) scale(0.9);
+}
+
+.scanMiniCard {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 302px;
+  margin-left: -151px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 22px 46px rgba(3, 18, 36, 0.38);
+  color: var(--text-primary);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+}
+
+@keyframes scanFloatFront {
+  0%, 100% { transform: rotate(0deg) translateY(0) scale(1); }
+  50% { transform: rotate(0deg) translateY(-7px) scale(1.01); }
+}
+
+.scanPos0 {
+  z-index: 3;
+  animation: scanFloatFront 3.2s ease-in-out infinite;
+}
+
+.scanPos1 {
+  z-index: 2;
+  opacity: 0.92;
+  transform: rotate(5deg) translate(54px, 16px) scale(0.94);
+}
+
+.scanPos2 {
+  z-index: 1;
+  opacity: 0.82;
+  transform: rotate(-5deg) translate(-54px, 20px) scale(0.9);
+}
+
+.scanMiniTop {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.scanMiniIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--hero-end);
+  color: var(--accent);
+}
+
+.scanStackWrap .scanStatusRow {
+  color: #d7e6f5;
+  max-width: 440px;
+  margin: 4px auto 0;
+  padding: 0 4px;
+}
+
+@media (max-width: 520px) {
+  .scanMiniCard {
+    width: 268px;
+    margin-left: -134px;
+  }
+
+  .scanPos1 {
+    transform: rotate(5deg) translate(34px, 16px) scale(0.94);
+  }
+
+  .scanPos2 {
+    transform: rotate(-5deg) translate(-34px, 20px) scale(0.9);
+  }
+}
+
+/* =========================================
    SCAN ANIMATION CARD (hero right)
    ========================================= */
 
