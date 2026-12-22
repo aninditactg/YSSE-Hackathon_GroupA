@@ -110,9 +110,10 @@ const FIXTURE_COUNTS = dashboardData ?? {
               </h1>
 
               <p className={styles.heroDescription}>
-                Inspect suspicious links, donation appeals,
-                news claims, social profiles and applications
-                before sharing information or sending money.
+                Verify a donation appeal, news claim, social
+                message, link or app against reviewed records —
+                see the evidence, what is still unknown, and
+                one safe next step. No sign-up needed.
               </p>
 
               <div className={styles.heroActions}>
@@ -120,7 +121,7 @@ const FIXTURE_COUNTS = dashboardData ?? {
                   href="#smart-scanner"
                   className={styles.primaryButton}
                 >
-                  Start Scanning
+                  Start a check
                   <span aria-hidden="true">→</span>
                 </Link>
 
@@ -128,7 +129,7 @@ const FIXTURE_COUNTS = dashboardData ?? {
                   href="#how-it-works"
                   className={styles.secondaryButton}
                 >
-                  How It Works
+                  How it works
                 </a>
               </div>
             </div>
