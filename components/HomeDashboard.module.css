@@ -896,3 +896,156 @@
   --page-bg: #ffffff;
   --border-color: #d5e1ec;
 }
+
+/* =========================================
+   SCAN ANIMATION CARD (hero right)
+   ========================================= */
+
+@keyframes scanBeamMove {
+  0% { top: 6%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 88%; opacity: 0; }
+}
+
+@keyframes scanResultIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scanRingPulse {
+  0% { transform: scale(0.72); opacity: 0.55; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.scanCard {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(3, 18, 36, 0.45);
+  padding: 16px;
+  color: var(--text-primary);
+  transform: perspective(900px) rotateX(2.5deg) rotateY(-3.5deg);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+  animation: previewIn 0.5s ease both;
+}
+
+.scanCard:hover {
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+}
+
+.scanViewport {
+  position: relative;
+  height: 168px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(69, 182, 255, 0.28), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(140deg, #0a2742, #103d5c);
+  background-size: auto, 26px 26px, 26px 26px, auto;
+  display: grid;
+  place-items: center;
+}
+
+.scanCorner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #83ddff;
+  opacity: 0.85;
+}
+
+.scanCornerTl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.scanCornerTr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.scanCornerBl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.scanCornerBr { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+.scanBeam {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #67e8b2, #83ddff, transparent);
+  box-shadow: 0 0 18px rgba(103, 232, 178, 0.8);
+  animation: scanBeamMove 1.9s ease-in-out infinite;
+}
+
+.scanIcon {
+  position: relative;
+  z-index: 1;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #83ddff;
+  background: rgba(7, 27, 50, 0.55);
+  border: 1.5px solid rgba(131, 221, 255, 0.45);
+}
+
+.scanRings {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(131, 221, 255, 0.6);
+  animation: scanRingPulse 1.9s ease-out infinite;
+}
+
+.scanBody {
+  padding: 14px 6px 2px;
+}
+
+.scanRowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scanResult {
+  animation: scanResultIn 0.35s ease both;
+}
+
+.scanMeterFill {
+  transition: width 0.7s ease;
+}
+
+.scanStatusRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.scanStatusText {
+  animation: scanResultIn 0.35s ease both;
+}
+
+.scanDots {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.scanDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d0d5dd;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.scanDotActive {
+  background: #12b76a;
+  transform: scale(1.3);
+}
