@@ -26,6 +26,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        {/* Decorative 2D ambient background (CSS only; no 3D/Three.js). */}
+        <div className="ambient-bg" aria-hidden="true">
+          <span className="ambient-grid" />
+          <span className="ambient-blob ambient-blob-1" />
+          <span className="ambient-blob ambient-blob-2" />
+          <span className="ambient-blob ambient-blob-3" />
+          <span className="ambient-float ambient-float-1" />
+          <span className="ambient-float ambient-float-2" />
+          <span className="ambient-float ambient-float-3" />
+          <span className="ambient-float ambient-float-4" />
+        </div>
         <SessionDashboardProvider>
           <ScanProvider>
             <SiteHeader />
