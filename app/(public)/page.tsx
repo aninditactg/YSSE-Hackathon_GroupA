@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { getDashboardSummary } from "../../lib/server/dashboard";
 import { SessionSummary } from "../../components/SessionDashboard";
 import styles from "../../components/HomeDashboard.module.css";
 import ScannerTabs from "../../components/ScannerTabs";
 import DonationCheckForm from "../../components/DonationCheckForm";
 import SocialCheckForm from "../../components/SocialCheckForm";
-import DashboardRetry from "../../components/DashboardRetry";
 import { ScanAnimation } from "../../components/ScanAnimation";
 const CHECKS = [
   {
@@ -37,40 +35,7 @@ const CHECKS = [
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  const dashboardData = await getDashboardSummary()
-  .catch(() => null);
-
-const databaseError = dashboardData === null;
-
-const FIXTURE_COUNTS = dashboardData ?? {
-  campaigns: "N/A",
-  newsReferences: "N/A",
-  socialDirectory: "N/A",
-  linkWarnings: "N/A",
-  knownApps: "N/A",
-  referenceDate: "Unavailable",
-  dataSource: "unavailable",
-};
-  const statistics = [
-    {
-      label: "Reviewed campaigns",
-      value: FIXTURE_COUNTS.campaigns,
-    },
-    {
-      label: "News references",
-      value: FIXTURE_COUNTS.newsReferences,
-    },
-    {
-      label: "Social profiles",
-      value: FIXTURE_COUNTS.socialDirectory,
-    },
-    {
-      label: "Known applications",
-      value: FIXTURE_COUNTS.knownApps,
-    },
-  ];
-
+export default function HomePage() {
   const steps = [
     {
       number: "01",
@@ -170,30 +135,7 @@ const FIXTURE_COUNTS = dashboardData ?? {
 
       <div className={styles.container}>
 
-        {/* Dashboard statistics */}
-{databaseError && <DashboardRetry />}
-        <section
-          className={styles.statsSection}
-          aria-label="Demo reference statistics"
-        >
-          <div className={styles.statsGrid}>
-            {statistics.map((item) => (
-              <article
-                key={item.label}
-                className={styles.statCard}
-              >
-                <span className={styles.statValue}>
-                  {item.value}
-                </span>
-
-                <span className={styles.statLabel}>
-                  {item.label}
-                </span>
-              </article>
-            ))}
-          </div>
-        </section>
-{/* Interactive Smart Scanner */}
+        {/* Interactive Smart Scanner */}
 
 <ScannerTabs
   donationForm={<DonationCheckForm />}
@@ -320,41 +262,74 @@ const FIXTURE_COUNTS = dashboardData ?? {
 
         {/* Sample result */}
 
-        <section className={styles.historySection}>
-          <div className={styles.historyCard}>
-            <h2 className={styles.sectionTitle}>
-              Example of a risk assessment
-            </h2>
+        <section className={styles.exampleSection} aria-label="Example of a risk assessment">
+          <div className={styles.exampleCard}>
+            <div className={styles.exampleHead}>
+              <div>
+                <p className={styles.exampleEyebrow}>Sample result</p>
+                <h2 className={styles.exampleTitle}>Example of a risk assessment</h2>
+              </div>
+              <span className={styles.exampleChip}>Fictional data</span>
+            </div>
 
-            <p className={styles.sectionDescription}>
-              A fictional donation campaign reuses a
-              previously reviewed story and shares a payment
-              number with unrelated beneficiaries.
+            <p className={styles.exampleLead}>
+              A donation campaign reuses a previously reviewed story and shares
+              a payment number with unrelated beneficiaries.
             </p>
 
-            <p>
-              <strong>
-                D1 (30) + D2 (20) = 50 — Elevated
-              </strong>
-            </p>
-
-            <p className={styles.sectionDescription}>
-              This score highlights warning signals.
-              Independent verification is recommended.
-            </p>
-
-            <p>
-              <Link
-                href="/donation"
-                className={styles.featureLink}
+            <div className={styles.exampleBody}>
+              <div
+                className={styles.exampleGauge}
+                role="img"
+                aria-label="Risk score 50 out of 100, Elevated band"
               >
-                Try the donation example →
-              </Link>
+                <div className={styles.exampleGaugeRing} data-score="50">
+                  <span className={styles.exampleGaugeValue}>50</span>
+                  <span className={styles.exampleGaugeUnit}>/ 100</span>
+                </div>
+                <span className={styles.exampleBandPill}>Elevated</span>
+              </div>
+
+              <div className={styles.exampleSignals}>
+                <div className={styles.exampleSignalRow}>
+                  <span className={styles.exampleSignalCode}>D1</span>
+                  <span className={styles.exampleSignalText}>
+                    Payment number shared by unrelated beneficiaries
+                  </span>
+                  <span className={styles.exampleSignalPoints}>+30</span>
+                  <span className={styles.exampleSignalTrack} aria-hidden="true">
+                    <span className={styles.exampleSignalFillD1} />
+                  </span>
+                </div>
+
+                <div className={styles.exampleSignalRow}>
+                  <span className={styles.exampleSignalCode}>D2</span>
+                  <span className={styles.exampleSignalText}>
+                    Story reused under a different name
+                  </span>
+                  <span className={styles.exampleSignalPoints}>+20</span>
+                  <span className={styles.exampleSignalTrack} aria-hidden="true">
+                    <span className={styles.exampleSignalFillD2} />
+                  </span>
+                </div>
+
+                <div className={styles.exampleTotalRow}>
+                  <span>Total risk score</span>
+                  <strong>50</strong>
+                </div>
+              </div>
+            </div>
+
+            <p className={styles.exampleNote}>
+              This score highlights warning signals only. Independent
+              verification is recommended before acting.
             </p>
+
+            <Link href="/donation" className={styles.exampleCta}>
+              Try the donation example
+            </Link>
           </div>
         </section>
-
-        
 
       </div>
     </main>

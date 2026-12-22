@@ -898,6 +898,314 @@
 }
 
 /* =========================================
+   EXAMPLE RISK ASSESSMENT CARD
+   ========================================= */
+
+.exampleSection {
+  padding-top: 56px;
+}
+
+.exampleCard {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 30px 32px;
+  box-shadow: 0 18px 40px rgba(16, 42, 67, 0.09);
+  animation: previewIn 0.5s ease both;
+}
+
+.exampleHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.exampleEyebrow {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.exampleTitle {
+  margin: 0;
+  font-size: clamp(23px, 2.6vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.exampleChip {
+  flex: none;
+  background: var(--soft-blue);
+  color: #0b4a6f;
+  border: 1px solid #bcdff5;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.exampleLead {
+  margin: 12px 0 22px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.exampleBody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  background: #f7fafd;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.exampleGauge {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+@property --gauge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes gaugeFill {
+  from { --gauge-angle: 0deg; }
+  to { --gauge-angle: var(--target-angle, 180deg); }
+}
+
+@keyframes gaugeSweep {
+  from { --sweep: 0deg; }
+  to { --sweep: 360deg; }
+}
+
+@keyframes gaugeValueIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  60% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.exampleGaugeRing {
+  --angle: 180deg;
+  --sweep: 0deg;
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: conic-gradient(
+    #f79009 0 var(--gauge-angle),
+    #e9eef4 var(--gauge-angle) 360deg
+  );
+  animation: gaugeFill 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Light sweep traveling around the ring while it fills (clean scan feel). */
+.exampleGaugeRing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--sweep),
+    transparent 0deg 290deg,
+    rgba(255, 255, 255, 0.85) 330deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 12px),
+    #000 calc(100% - 12px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 12px),
+    #000 calc(100% - 12px)
+  );
+  animation: gaugeSweep 1.3s ease-in-out both;
+}
+
+.exampleGaugeRing[data-score="50"] {
+  --angle: 180deg;
+  --target-angle: 180deg;
+  /* Base value: the ring is correct even if animation never runs. */
+  --gauge-angle: 180deg;
+}
+
+.exampleGaugeValue {
+  animation: gaugeValueIn 0.6s ease 0.8s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exampleGaugeRing,
+  .exampleGaugeRing::after,
+  .exampleGaugeValue {
+    animation: none;
+  }
+}
+
+.exampleGaugeRing::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.exampleGaugeValue,
+.exampleGaugeUnit {
+  position: relative;
+}
+
+.exampleGaugeValue {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.exampleGaugeUnit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.exampleBandPill {
+  background: #fffaeb;
+  color: #b54708;
+  border: 1px solid #fedf89;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.exampleSignals {
+  display: grid;
+  gap: 10px;
+}
+
+.exampleSignalRow {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.exampleSignalCode {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--hero-end);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+.exampleSignalText {
+  line-height: 1.45;
+}
+
+.exampleSignalPoints {
+  font-weight: 800;
+  color: #b54708;
+  font-variant-numeric: tabular-nums;
+}
+
+.exampleSignalTrack {
+  grid-column: 2 / 4;
+  height: 6px;
+  border-radius: 999px;
+  background: #e9eef4;
+  overflow: hidden;
+}
+
+.exampleSignalFillD1,
+.exampleSignalFillD2 {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fdb022, #f79009);
+}
+
+.exampleSignalFillD1 { width: 60%; }
+.exampleSignalFillD2 { width: 40%; }
+
+.exampleTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #c8d6e3;
+  padding-top: 10px;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.exampleTotalRow strong {
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.exampleNote {
+  margin: 16px 0 18px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.exampleCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.exampleCta::after {
+  content: "→";
+}
+
+.exampleCta:hover {
+  background: #005454;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .exampleCard { padding: 22px 18px; }
+  .exampleBody {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .exampleGauge { justify-self: center; }
+}
+
+/* =========================================
    SCAN STACK — fanned mini result cards
    ========================================= */
 
