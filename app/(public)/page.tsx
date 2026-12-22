@@ -354,73 +354,7 @@ const FIXTURE_COUNTS = dashboardData ?? {
           </div>
         </section>
 
-        {/* Reference data */}
-
-        <section className={styles.historySection}>
-          <div className={styles.historyCard}>
-            <h2 className={styles.sectionTitle}>
-              Reference data overview
-            </h2>
-
-            <p className={styles.sectionDescription}>
-              This demonstration uses a curated fictional
-              dataset for educational purposes.
-            </p>
-
-            <div style={{ overflowX: "auto" }}>
-              <table className="scope-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Collection</th>
-                    <th scope="col">Records</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  <tr>
-                    <td>Reviewed campaigns</td>
-                    <td>{FIXTURE_COUNTS.campaigns}</td>
-                  </tr>
-
-                  <tr>
-                    <td>News references</td>
-                    <td>{FIXTURE_COUNTS.newsReferences}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Social directory entries</td>
-                    <td>{FIXTURE_COUNTS.socialDirectory}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Link warning hosts</td>
-                    <td>{FIXTURE_COUNTS.linkWarnings}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Known applications</td>
-                    <td>{FIXTURE_COUNTS.knownApps}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Reference date</td>
-                    <td>{FIXTURE_COUNTS.referenceDate}</td>
-                  </tr>
-                  <tr>
-  <td>Data Source</td>
-  <td>
-    {databaseError
-  ? "Unavailable"
-  : FIXTURE_COUNTS.dataSource === "mongodb"
-    ? "MongoDB Atlas"
-    : "Demo Fixtures"}
-  </td>
-</tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+        
 
       </div>
     </main>

@@ -938,38 +938,56 @@
   transform: perspective(900px) rotateX(0deg) rotateY(0deg);
 }
 
-.scanViewport {
+.scanCircleWrap {
+  display: grid;
+  place-items: center;
+  padding: 10px 0 4px;
+}
+
+.scanCircle {
   position: relative;
-  height: 168px;
-  border-radius: 12px;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(131, 221, 255, 0.45);
+  box-shadow:
+    0 0 0 10px rgba(131, 221, 255, 0.07),
+    0 18px 40px rgba(7, 27, 50, 0.28);
+}
+
+.scanCircleClip {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
   overflow: hidden;
+  display: grid;
+  place-items: center;
   background:
-    radial-gradient(circle at 50% 55%, rgba(69, 182, 255, 0.28), transparent 62%),
+    radial-gradient(circle at 50% 58%, rgba(69, 182, 255, 0.32), transparent 65%),
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(140deg, #0a2742, #103d5c);
-  background-size: auto, 26px 26px, 26px 26px, auto;
-  display: grid;
-  place-items: center;
+  background-size: auto, 24px 24px, 24px 24px, auto;
+  box-shadow: inset 0 0 34px rgba(69, 182, 255, 0.18);
 }
 
-.scanCorner {
+.scanOrbit {
   position: absolute;
-  width: 26px;
-  height: 26px;
-  border: 2.5px solid #83ddff;
-  opacity: 0.85;
+  inset: -11px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(131, 221, 255, 0.5);
+  animation: scanSpin 16s linear infinite;
+  pointer-events: none;
 }
 
-.scanCornerTl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
-.scanCornerTr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
-.scanCornerBl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
-.scanCornerBr { bottom: 12px; right: 12px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+@keyframes scanSpin {
+  to { transform: rotate(360deg); }
+}
 
 .scanBeam {
   position: absolute;
-  left: 7%;
-  right: 7%;
+  left: 12%;
+  right: 12%;
   height: 3px;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, #67e8b2, #83ddff, transparent);
@@ -992,6 +1010,9 @@
 
 .scanRings {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -42px 0 0 -42px;
   width: 84px;
   height: 84px;
   border-radius: 50%;

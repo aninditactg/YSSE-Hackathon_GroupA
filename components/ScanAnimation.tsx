@@ -78,11 +78,9 @@ export function ScanAnimation() {
       role="img"
       aria-label="Animated sample: Detectify scanning a link, a donation appeal and a news claim, showing each result."
     >
-      <div className={styles.scanViewport} aria-hidden="true">
-        <span className={`${styles.scanCorner} ${styles.scanCornerTl}`} />
-        <span className={`${styles.scanCorner} ${styles.scanCornerTr}`} />
-        <span className={`${styles.scanCorner} ${styles.scanCornerBl}`} />
-        <span className={`${styles.scanCorner} ${styles.scanCornerBr}`} />
+      <div className={styles.scanCircleWrap} aria-hidden="true">
+        <span className={styles.scanCircle}>
+        <span className={styles.scanCircleClip}>
         <span className={styles.scanBeam} />
         <span className={styles.scanIcon}>
           <svg
@@ -100,6 +98,9 @@ export function ScanAnimation() {
           </svg>
         </span>
         <span className={styles.scanRings} />
+        </span>
+        <span className={styles.scanOrbit} />
+        </span>
       </div>
 
       <div className={styles.scanBody} aria-hidden="true">
