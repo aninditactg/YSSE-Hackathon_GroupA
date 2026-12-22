@@ -1,0 +1,573 @@
+/* =========================================
+   CONSCIOUS PANEL (/learn) — awareness, tips, quiz
+   Uses the global Detectify palette tokens.
+   ========================================= */
+
+.learnPage {
+  padding-bottom: 56px;
+}
+
+/* Hero banner */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  margin: 22px 0 8px;
+  padding: 36px 34px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(131, 221, 255, 0.22), transparent 40%),
+    linear-gradient(120deg, #071b32, #10364e 65%, #0d4a5b);
+  box-shadow: 0 16px 40px rgba(7, 27, 50, 0.22);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 70% 40%, #000 30%, transparent 75%);
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(131, 221, 255, 0.12);
+  border: 1px solid rgba(131, 221, 255, 0.4);
+  color: #83ddff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.heroBadgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #67e8b2;
+  box-shadow: 0 0 10px rgba(103, 232, 178, 0.8);
+  animation: learnPulse 2s ease-in-out infinite;
+}
+
+.heroTitle {
+  margin: 14px 0 8px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.heroText {
+  margin: 0;
+  max-width: 620px;
+  color: #c7d9eb;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.heroChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  list-style: none;
+  padding: 0;
+}
+
+.heroChip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dceaf8;
+}
+
+/* Section headers */
+.section {
+  margin-top: 40px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sectionSub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Search */
+.searchWrap {
+  position: relative;
+  max-width: 460px;
+  margin-bottom: 18px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 14px 12px 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(0, 109, 109, 0.12);
+  outline: none;
+}
+
+/* Lesson cards */
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.lessonCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  animation: learnFadeUp 0.45s ease both;
+}
+
+.lessonCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.12);
+}
+
+.lessonTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lessonIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(0, 109, 109, 0.1);
+  color: var(--teal);
+}
+
+.lessonKind {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.lessonTitle {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 750;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.lessonText {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.lessonTags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.lessonTag {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  color: var(--muted);
+}
+
+.lessonDetails {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.lessonSummary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  list-style: none;
+}
+
+.lessonSummary::-webkit-details-marker { display: none; }
+
+.lessonSummary::after {
+  content: " +";
+  font-weight: 800;
+}
+
+.lessonDetails[open] .lessonSummary::after {
+  content: " −";
+}
+
+.lessonBody {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lessonBody ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.lessonBody strong { color: var(--ink); }
+
+.noResults {
+  color: var(--muted);
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Cyber tips */
+.tipsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.tipCard {
+  background: linear-gradient(160deg, var(--card), var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tipCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+
+.tipIcon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #83ddff;
+}
+
+.tipTitle {
+  margin: 0 0 3px;
+  font-size: 14.5px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.tipText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Quiz */
+.quizCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(16, 42, 67, 0.06);
+}
+
+.quizTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.quizProgressLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.quizScore {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+.quizTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.quizTrackFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), #67e8b2);
+  transition: width 0.4s ease;
+}
+
+.quizScenario {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.choiceBtn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+}
+
+.choiceBtn:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: var(--bg);
+  transform: translateX(3px);
+}
+
+.choiceBtn:disabled { cursor: default; }
+
+.choiceLetter {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.choiceCorrect {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  animation: learnPop 0.35s ease;
+}
+
+.choiceCorrect .choiceLetter {
+  background: var(--ok-line);
+  border-color: var(--ok-line);
+  color: #ffffff;
+}
+
+.choiceWrong {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+  animation: learnShake 0.4s ease;
+}
+
+.choiceWrong .choiceLetter {
+  background: var(--danger-line);
+  border-color: var(--danger-line);
+  color: #ffffff;
+}
+
+.explanation {
+  margin-top: 12px;
+  background: var(--info-bg);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  animation: learnFadeUp 0.35s ease both;
+}
+
+.quizNext {
+  margin-top: 14px;
+  background: var(--teal);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.quizNext:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+}
+
+/* Final result */
+.quizDone {
+  text-align: center;
+  padding: 18px 6px 6px;
+}
+
+.quizRing {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: conic-gradient(var(--teal) var(--ring-angle, 0deg), var(--line) var(--ring-angle, 0deg));
+  position: relative;
+  animation: learnPop 0.5s ease;
+}
+
+.quizRing::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.quizRingValue,
+.quizRingLabel {
+  position: relative;
+}
+
+.quizRingValue {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.quizRingLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.quizDoneText {
+  color: var(--muted);
+  max-width: 460px;
+  margin: 0 auto 14px;
+  line-height: 1.65;
+}
+
+/* Animations */
+@keyframes learnFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes learnPop {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes learnShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes learnPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBadgeDot,
+  .lessonCard,
+  .explanation,
+  .quizRing,
+  .choiceCorrect,
+  .choiceWrong {
+    animation: none;
+  }
+  .lessonCard,
+  .choiceBtn,
+  .tipCard,
+  .quizTrackFill {
+    transition: none;
+  }
+}

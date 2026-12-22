@@ -104,6 +104,46 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+export interface CyberTip {
+  icon: "otp" | "link" | "channel" | "lock" | "pause" | "report";
+  title: string;
+  text: string;
+}
+
+/** Short cyber-security habits shown on the Conscious Panel. */
+export const CYBER_TIPS: CyberTip[] = [
+  {
+    icon: "otp",
+    title: "Never share a code",
+    text: "OTP, PIN and password — no real bank, institution or support agent will ever ask for them. Anyone who does is attacking you.",
+  },
+  {
+    icon: "link",
+    title: "Read the real host name",
+    text: "Look at the actual domain, not the logo or the text before it. A one-letter change (bkashh.com) is a different site.",
+  },
+  {
+    icon: "channel",
+    title: "Verify through a second channel",
+    text: "If a message asks for money or data, confirm via a number or app you already trust — never the contact details inside the message.",
+  },
+  {
+    icon: "lock",
+    title: "A padlock is not a guarantee",
+    text: "The lock only means the connection is encrypted. Scam sites use HTTPS too. Judge the domain and the claim, not the padlock.",
+  },
+  {
+    icon: "pause",
+    title: "Urgency means pause",
+    text: "“Within 10 minutes”, “act now”, “account will close” are pressure tactics. Slow down and check independently.",
+  },
+  {
+    icon: "report",
+    title: "Report, then correct",
+    text: "Report scam posts to the platform and warn the people who shared it. Forwarding an unchecked post spreads the harm.",
+  },
+];
+
 export interface QuizQuestion {
   id: string;
   kind: string;
