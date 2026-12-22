@@ -49,10 +49,11 @@ function getRecognitionCtor(): RecognitionCtor | null {
 
 export function VoiceButton({
   onText,
-  lang = "en-US",
+  lang,
   label = "Speak",
 }: {
   onText: (text: string) => void;
+  /** Defaults to the current site language (Bangla toggle -> bn-BD). */
   lang?: string;
   label?: string;
 }) {
@@ -77,7 +78,11 @@ export function VoiceButton({
     }
     setMessage(null);
     const recognition = new Ctor();
-    recognition.lang = lang;
+    const siteLang =
+      typeof document !== "undefined" && document.documentElement.lang === "bn"
+        ? "bn-BD"
+        : "en-US";
+    recognition.lang = lang ?? siteLang;
     recognition.continuous = false;
     recognition.interimResults = false;
     recognition.onresult = (event) => {
