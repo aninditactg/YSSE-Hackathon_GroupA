@@ -23,11 +23,6 @@ const CHECKS = [
     text: "Inspect a profile handle and one specific message — never followers, photos or badges.",
   },
   {
-    href: "/risk-zone",
-    title: "Risk Zone: links & apps",
-    text: "Inspect a link's real host name, or compare an app's publisher with the official listing. Nothing is opened or installed.",
-  },
-  {
     href: "/learn",
     title: "Conscious Panel",
     text: "Short lessons for every check, plus five practice scenarios with explanations.",
@@ -308,30 +303,6 @@ const FIXTURE_COUNTS = dashboardData ?? {
               </Link>
             ))}
 
-            <a
-              href="#scan-history"
-              className={styles.featureCard}
-            >
-              <div
-                className={styles.featureIcon}
-                aria-hidden="true"
-              >
-                06
-              </div>
-
-              <h3 className={styles.featureTitle}>
-                Session Overview
-              </h3>
-
-              <p className={styles.featureDescription}>
-                View your completed checks and risk
-                distribution during your current visit.
-              </p>
-
-              <span className={styles.featureLink}>
-                View summary →
-              </span>
-            </a>
           </div>
         </section>
 
@@ -379,110 +350,6 @@ const FIXTURE_COUNTS = dashboardData ?? {
                 <p>{step.description}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* Sample result */}
-
-        <section className={styles.historySection}>
-          <div className={styles.historyCard}>
-            <h2 className={styles.sectionTitle}>
-              Example of a risk assessment
-            </h2>
-
-            <p className={styles.sectionDescription}>
-              A fictional donation campaign reuses a
-              previously reviewed story and shares a payment
-              number with unrelated beneficiaries.
-            </p>
-
-            <p>
-              <strong>
-                D1 (30) + D2 (20) = 50 — Elevated
-              </strong>
-            </p>
-
-            <p className={styles.sectionDescription}>
-              This score highlights warning signals.
-              Independent verification is recommended.
-            </p>
-
-            <p>
-              <Link
-                href="/donation"
-                className={styles.featureLink}
-              >
-                Try the donation example →
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* Reference data */}
-
-        <section className={styles.historySection}>
-          <div className={styles.historyCard}>
-            <h2 className={styles.sectionTitle}>
-              Reference data overview
-            </h2>
-
-            <p className={styles.sectionDescription}>
-              This demonstration uses a curated fictional
-              dataset for educational purposes.
-            </p>
-
-            <div style={{ overflowX: "auto" }}>
-              <table className="scope-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Collection</th>
-                    <th scope="col">Records</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  <tr>
-                    <td>Reviewed campaigns</td>
-                    <td>{FIXTURE_COUNTS.campaigns}</td>
-                  </tr>
-
-                  <tr>
-                    <td>News references</td>
-                    <td>{FIXTURE_COUNTS.newsReferences}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Social directory entries</td>
-                    <td>{FIXTURE_COUNTS.socialDirectory}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Link warning hosts</td>
-                    <td>{FIXTURE_COUNTS.linkWarnings}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Known applications</td>
-                    <td>{FIXTURE_COUNTS.knownApps}</td>
-                  </tr>
-
-                  <tr>
-                    <td>Reference date</td>
-                    <td>{FIXTURE_COUNTS.referenceDate}</td>
-                  </tr>
-                  <tr>
-  <td>Data Source</td>
-  <td>
-    {databaseError
-  ? "Unavailable"
-  : FIXTURE_COUNTS.dataSource === "mongodb"
-    ? "MongoDB Atlas"
-    : "Demo Fixtures"}
-  </td>
-</tr>
-                </tbody>
-              </table>
-            </div>
           </div>
         </section>
 
