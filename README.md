@@ -96,31 +96,16 @@ Md Rabbi Miah.
 
 ### Md Rabbi Miah (Shahed) — project lead & M2 owner
 
-- **Project foundation:** Next.js App Router + strict TypeScript scaffold,
-  shared Zod contracts, `POST /api/checks` and `/api/lessons` routes, the
-  MongoDB repository layer with fixture demo mode, the idempotent seed
-  script, Vitest setup and the SRS acceptance tests (T01–T07).
-- **M2 — Fake News Detection & Claim Verification (`/news`):** the news
-  verification rules (Unicode/Bengali-digit normalization, exact matching,
-  Jaccard ≥ 0.50 suggestions, date/place/subject gating, expired-record
-  exclusion, N1 70 / N2 35 / N3 0 with `null` for unverified and conflicting
-  sources), a 33-record English/Bangla/Banglish fictional dataset, MongoDB
-  queries, the `news.service` handler, the full `/news` UI (banner, form,
-  result, source comparison, related news, live coverage), the
-  multi-dimension "Trust signals" breakdown, and all 15 module test
-  scenarios plus live-search/API tests.
-- **Shared UI/UX:** navbar redesign (centered links, Scan Now, Bangla/English
-  and light/night toggles), brand logo mark, footer and hero redesigns,
-  animated score gauge used by every result view, flat 2D ambient background,
-  the Conscious Panel redesign and the voice + camera/PDF OCR input tools.
-- **Database & deployment:** set up the MongoDB Atlas database and the
-  environment configuration (`.env.local`, HMAC/rate-limit keys), and helped
-  with the Vercel deployment setup (project configuration and environment
-  variables for Preview/Production).
-- **Integration & releases:** merging member branches (M3 conflict
-  resolution), keeping `main` deployable, seeding the demo Atlas database.
-- **Docs & process:** README (setup, palettes, SRS details, contributions),
-  `AGENTS.md` conventions, PR template.
+- **Foundation & integration:** Next.js + strict TypeScript setup, shared
+  contracts, API routes, MongoDB layer with demo fixtures, seed script and
+  acceptance tests; merged member branches and kept `main` deployable.
+- **M2 News (`/news`):** verification rules, 33-record EN/BN/Banglish
+  dataset, Mongo queries, full UI and the module test suite.
+- **UI/UX & docs:** navbar, hero, footer and logo polish, animated score
+  gauge, 2D ambient background, Conscious Panel redesign, voice + image/PDF
+  input tools, README and `AGENTS.md`.
+- **Database & deployment:** Atlas setup, environment configuration and
+  Vercel deployment support.
 
 ### Md Abdulla Al Amin Shihab
 
