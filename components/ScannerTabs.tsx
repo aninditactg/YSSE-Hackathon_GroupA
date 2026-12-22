@@ -11,6 +11,7 @@ import {
 import { LinkCheckForm } from "./LinkCheckForm";
 import { AppCheckForm } from "./AppCheckForm";
 import { NewsVerificationForm } from "./news/NewsVerificationForm";
+import { SessionSummary } from "./SessionDashboard";
 
 import styles from "./HomeDashboard.module.css";
 
@@ -49,6 +50,12 @@ const TABS = [
     label: "App",
     description:
       "Check application details and potential installation risks.",
+  },
+  {
+    id: "history",
+    label: "History",
+    description:
+      "Review the checks you completed in this session.",
   },
 ] as const;
 
@@ -111,6 +118,23 @@ useEffect(() => {
     );
   };
 }, []);
+
+// Deep link: #scan-history opens the History tab (e.g. from the
+// "Session Overview" card) without a separate page section.
+useEffect(() => {
+  function applyHash() {
+    if (window.location.hash !== "#scan-history") return;
+    setActiveTab("history");
+    document.getElementById("smart-scanner")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+  applyHash();
+  window.addEventListener("hashchange", applyHash);
+  return () => window.removeEventListener("hashchange", applyHash);
+}, []);
   // Keyboard navigation
   function handleKeyDown(
     event: KeyboardEvent<HTMLButtonElement>,
@@ -164,6 +188,9 @@ useEffect(() => {
 
       case "app":
         return <AppCheckForm />;
+
+      case "history":
+        return <SessionSummary />;
     }
   }
 
