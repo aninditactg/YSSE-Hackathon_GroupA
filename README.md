@@ -113,6 +113,10 @@ Md Rabbi Miah.
   and light/night toggles), brand logo mark, footer and hero redesigns,
   animated score gauge used by every result view, flat 2D ambient background,
   the Conscious Panel redesign and the voice + camera/PDF OCR input tools.
+- **Database & deployment:** set up the MongoDB Atlas database and the
+  environment configuration (`.env.local`, HMAC/rate-limit keys), and helped
+  with the Vercel deployment setup (project configuration and environment
+  variables for Preview/Production).
 - **Integration & releases:** merging member branches (M3 conflict
   resolution), keeping `main` deployable, seeding the demo Atlas database.
 - **Docs & process:** README (setup, palettes, SRS details, contributions),
