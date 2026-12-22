@@ -61,7 +61,30 @@
       var(--hero-end)
     );
   color: #ffffff;
-  padding: 52px 0;
+  padding: 68px 0 62px;
+}
+
+.heroTrusts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.heroTrustItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d7e6f5;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.heroTrustItem svg {
+  color: #67e8b2;
+  flex: none;
 }
 
 .hero::before {

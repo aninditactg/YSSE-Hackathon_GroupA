@@ -122,7 +122,6 @@ const FIXTURE_COUNTS = dashboardData ?? {
                   className={styles.primaryButton}
                 >
                   Start a check
-                  <span aria-hidden="true">→</span>
                 </Link>
 
                 <a
@@ -132,6 +131,31 @@ const FIXTURE_COUNTS = dashboardData ?? {
                   How it works
                 </a>
               </div>
+
+              <ul className={styles.heroTrusts} aria-label="Why check with Detectify">
+                {[
+                  "No sign-up needed",
+                  "Evidence shown with every result",
+                  "Compared with reviewed records",
+                ].map((item) => (
+                  <li key={item} className={styles.heroTrustItem}>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Verification result preview */}
