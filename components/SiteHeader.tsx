@@ -5,25 +5,91 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/donation", label: "Donation" },
-  { href: "/news", label: "News" },
-  { href: "/social", label: "Social" },
-  { href: "/risk-zone", label: "Risk Zone" },
-  { href: "/learn", label: "Learn" },
+  { href: "/", en: "Home", bn: "হোম" },
+  { href: "/donation", en: "Donation", bn: "ডোনেশন" },
+  { href: "/news", en: "News", bn: "সংবাদ" },
+  { href: "/social", en: "Social", bn: "সোশ্যাল" },
+  { href: "/risk-zone", en: "Risk Zone", bn: "রিস্ক জোন" },
+  { href: "/learn", en: "Learn", bn: "শিখুন" },
 ];
+
+type Lang = "en" | "bn";
+type Theme = "dark" | "light";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   const pathname = usePathname();
 
   const menuButton = useRef<HTMLButtonElement>(null);
 
+  // Restore saved language/theme preferences.
+  useEffect(() => {
+    const savedLang = window.localStorage.getItem("detectify-lang");
+    if (savedLang === "bn" || savedLang === "en") {
+      setLang(savedLang);
+      document.documentElement.lang = savedLang === "bn" ? "bn" : "en";
+    }
+    const savedTheme = window.localStorage.getItem("detectify-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  }, []);
+
   // Close mobile menu after navigation
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  const toggleLang = () => {
+    const next: Lang = lang === "en" ? "bn" : "en";
+    setLang(next);
+    document.documentElement.lang = next;
+    window.localStorage.setItem("detectify-lang", next);
+  };
+
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    window.localStorage.setItem("detectify-theme", next);
+  };
+
+  const themeButton = (
+    <button
+      type="button"
+      className="icon-toggle"
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to night mode"}
+      title={theme === "dark" ? "Light mode" : "Night mode"}
+    >
+      {theme === "dark" ? (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      ) : (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+      )}
+    </button>
+  );
+
+  const langButton = (
+    <button
+      type="button"
+      className="icon-toggle lang-toggle"
+      onClick={toggleLang}
+      aria-label={lang === "en" ? "Switch to Bangla" : "Switch to English"}
+      title={lang === "en" ? "বাংলা" : "English"}
+    >
+      {lang === "en" ? "বাংলা" : "EN"}
+    </button>
+  );
 
   return (
     <header
@@ -67,7 +133,7 @@ export function SiteHeader() {
             </span>
 
             <span className="brand-description">
-              Fraud &amp; anomaly decision aid
+              {lang === "bn" ? "প্রতারণা শনাক্তকরণ সহায়ক" : "Fraud & anomaly decision aid"}
             </span>
           </span>
         </Link>
@@ -128,7 +194,7 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
-                {link.label}
+                {lang === "bn" ? link.bn : link.en}
               </Link>
             );
           })}
@@ -153,13 +219,20 @@ export function SiteHeader() {
               <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" />
             </svg>
 
-            Scan Now
+            {lang === "bn" ? "এখন স্ক্যান করুন" : "Scan Now"}
           </Link>
+
+          <div className="mobile-toggles">
+            {langButton}
+            {themeButton}
+          </div>
         </nav>
 
-        {/* Scan Now action — right side on desktop */}
+        {/* Language, theme and Scan Now — right side on desktop */}
 
         <div className="nav-actions">
+          {langButton}
+          {themeButton}
           <Link
             href="/#smart-scanner"
             className="scan-now-link"
@@ -178,7 +251,7 @@ export function SiteHeader() {
               <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" />
             </svg>
 
-            Scan Now
+            {lang === "bn" ? "এখন স্ক্যান করুন" : "Scan Now"}
           </Link>
         </div>
       </div>
@@ -195,10 +268,9 @@ export function SiteHeader() {
           top: 0;
           z-index: 1000;
           width: 100%;
-          background: linear-gradient(
-            110deg,
-            #071b32,
-            #10364e
+          background: var(
+            --header-bg,
+            linear-gradient(110deg, #071b32, #10364e)
           );
           border-bottom: 1px solid var(--nav-border);
           box-shadow: 0 4px 24px rgba(7, 27, 50, 0.12);
@@ -227,6 +299,42 @@ export function SiteHeader() {
           justify-self: end;
           display: flex;
           align-items: center;
+          gap: 10px;
+        }
+
+        .icon-toggle {
+          width: 44px;
+          height: 44px;
+          display: grid;
+          place-items: center;
+          border-radius: 11px;
+          border: 1px solid var(--nav-border);
+          background: rgba(255, 255, 255, 0.08);
+          color: var(--nav-accent);
+          cursor: pointer;
+          transition: background 0.25s ease, transform 0.15s ease;
+        }
+
+        .icon-toggle:hover {
+          background: rgba(131, 221, 255, 0.16);
+        }
+
+        .icon-toggle:active {
+          transform: scale(0.96);
+        }
+
+        .lang-toggle {
+          width: auto;
+          min-width: 62px;
+          padding: 0 14px;
+          font-size: 14px;
+          font-weight: 700;
+        }
+
+        .mobile-toggles {
+          display: none;
+          gap: 10px;
+          margin-top: 10px;
         }
 
         .nav-container :global(.detectify-brand) {
@@ -323,7 +431,7 @@ export function SiteHeader() {
           background: var(--nav-accent);
         }
 
-        .scan-now-link {
+        :global(.scan-now-link) {
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -343,7 +451,7 @@ export function SiteHeader() {
             transform 0.15s ease;
         }
 
-        .scan-now-link:hover {
+        :global(.scan-now-link:hover) {
           background: #ffffff;
           transform: translateY(-1px);
         }
@@ -433,6 +541,10 @@ export function SiteHeader() {
             margin: 8px 0 0;
             padding: 14px 18px;
           }
+
+          .mobile-toggles {
+            display: flex;
+          }
         }
 
         @media (max-width: 480px) {
@@ -462,7 +574,8 @@ export function SiteHeader() {
 
         @media (prefers-reduced-motion: reduce) {
           .navigation :global(.nav-item),
-          .scan-now-link {
+          :global(.scan-now-link),
+          .icon-toggle {
             transition: none;
           }
         }

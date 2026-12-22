@@ -271,6 +271,43 @@ html { scroll-behavior: smooth; }
   }
   html { scroll-behavior: auto; }
 }
+
+/*
+ * Light mode (nav toggle, stored in localStorage "detectify-theme").
+ * Default (no data-theme / "dark") is the original night design.
+ * Module-scoped palettes (HomeDashboard hero photo, M2 chocolate) stay as-is.
+ */
+html[data-theme="light"] {
+  --bg: #eef3f7;
+  --card: #ffffff;
+  --muted: #52677d;
+  --line: #d5e1ec;
+}
+
+html[data-theme="light"] .detectify-header {
+  --nav-accent: #006d6d;
+  --nav-text: #2c4a63;
+  --nav-border: #d5e1ec;
+  --header-bg: #ffffff;
+  box-shadow: 0 2px 14px rgba(16, 42, 67, 0.1);
+}
+
+html[data-theme="light"] .brand-name {
+  color: #14304e !important;
+}
+
+html[data-theme="light"] .brand-description {
+  color: #52677d;
+}
+
+html[data-theme="light"] .scan-now-link {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .mobile-toggle {
+  color: #14304e;
+  background: rgba(20, 48, 78, 0.06);
+}
 /* =========================================
    DETECTIFY M5 — PROFESSIONAL FOOTER
    ========================================= */

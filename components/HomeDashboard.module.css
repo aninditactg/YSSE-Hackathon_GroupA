@@ -856,3 +856,9 @@
     transform: none !important;
   }
 }
+
+/* Light mode (nav toggle): page surface turns light; hero photo stays. */
+:global(html[data-theme="light"]) .dashboard {
+  --page-bg: #ffffff;
+  --border-color: #d5e1ec;
+}
