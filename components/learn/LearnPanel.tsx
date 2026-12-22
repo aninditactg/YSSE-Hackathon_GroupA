@@ -135,7 +135,7 @@ function TipIcon({ icon }: { icon: CyberTip["icon"] }) {
 
 function LessonCard({ lesson }: { lesson: Lesson }) {
   return (
-    <article className={styles.lessonCard} id={lesson.slug}>
+    <article className={styles.lessonCard} id={lesson.slug} data-kind={lesson.kind}>
       <div className={styles.lessonTop}>
         <span className={styles.lessonIcon}>
           <LessonIcon kind={lesson.kind} />
@@ -154,7 +154,7 @@ function LessonCard({ lesson }: { lesson: Lesson }) {
         ) : (
           <span className={styles.lessonTag}>general</span>
         )}
-        <span className={styles.lessonTag}>reviewed {lesson.reviewedAt}</span>
+        <span className={styles.lessonReviewed}>reviewed {lesson.reviewedAt}</span>
       </div>
       <details className={styles.lessonDetails}>
         <summary className={styles.lessonSummary}>Warning signs &amp; action</summary>
@@ -310,21 +310,57 @@ export function LearnPanel() {
   return (
     <div className={styles.learnPage}>
       <section className={styles.hero} aria-label="Conscious Panel introduction">
-        <span className={styles.heroBadge}>
-          <span className={styles.heroBadgeDot} aria-hidden="true" />
-          AWARENESS &amp; PRACTICE
-        </span>
-        <h1 className={styles.heroTitle}>Conscious Panel</h1>
-        <p className={styles.heroText}>
-          Turn a warning into understanding. Short lessons for every check,
-          cyber-safety habits that protect you anywhere, and five practice
-          scenarios with explanations. Learning never changes a risk score.
-        </p>
-        <ul className={styles.heroChips} aria-label="Contents">
-          <li className={styles.heroChip}>{LESSONS.length} lessons</li>
-          <li className={styles.heroChip}>{CYBER_TIPS.length} safety habits</li>
-          <li className={styles.heroChip}>{QUIZ.length} practice scenarios</li>
-        </ul>
+        <div className={styles.heroInner}>
+          <div className={styles.heroCopy}>
+            <span className={styles.heroBadge}>
+              <span className={styles.heroBadgeDot} aria-hidden="true" />
+              AWARENESS &amp; PRACTICE
+            </span>
+            <h1 className={styles.heroTitle}>Conscious Panel</h1>
+            <p className={styles.heroText}>
+              Turn a warning into understanding. Short lessons for every check,
+              cyber-safety habits that protect you anywhere, and practice
+              scenarios with explanations. Learning never changes a risk score.
+            </p>
+            <dl className={styles.heroStats} aria-label="Contents">
+              <div className={styles.heroStat}>
+                <dt>Lessons</dt>
+                <dd>{LESSONS.length}</dd>
+              </div>
+              <div className={styles.heroStat}>
+                <dt>Safety habits</dt>
+                <dd>{CYBER_TIPS.length}</dd>
+              </div>
+              <div className={styles.heroStat}>
+                <dt>Scenarios</dt>
+                <dd>{QUIZ.length}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className={styles.heroArt} aria-hidden="true">
+            <span className={styles.artRing} />
+            <div className={styles.artCard}>
+              <span className={styles.artCardTop}>
+                <span className={styles.artCardIcon}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <span className={styles.artCardTitle}>Think before you trust</span>
+              </span>
+              <span className={styles.artLine} style={{ width: "86%" }} />
+              <span className={styles.artLine} style={{ width: "62%" }} />
+              <span className={styles.artChips}>
+                <span className={styles.artChip}>S2 · code request</span>
+                <span className={styles.artChip}>L2 · lookalike host</span>
+              </span>
+            </div>
+            <span className={styles.artDot} />
+            <span className={`${styles.artDot} ${styles.artDotSmall}`} />
+          </div>
+        </div>
       </section>
 
       <section className={styles.section} aria-labelledby="lessons-title">
