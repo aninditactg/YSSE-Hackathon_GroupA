@@ -253,7 +253,35 @@
 .diffList { padding-left: 18px; margin: 8px 0; }
 .diffList li { margin-bottom: 4px; }
 
-.lessonLink { font-weight: 700; }
+.lessonLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--chocolate);
+  color: var(--cloud);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.lessonLink:hover {
+  background: var(--mocha);
+  transform: translateY(-1px);
+}
+
+.relatedCard a {
+  color: var(--chocolate);
+  font-weight: 600;
+  text-decoration-color: var(--mocha);
+  text-underline-offset: 3px;
+}
+
+.relatedCard a:hover {
+  color: var(--mocha);
+}
 
 /* Banner + interactive form enhancements */
 .banner {
@@ -263,8 +291,8 @@
   padding: 34px 30px;
   margin: 22px 0 6px;
   background:
-    linear-gradient(100deg, rgba(53, 37, 31, 0.93), rgba(53, 37, 31, 0.6)),
-    url("/hero-bg.jpg") center / cover no-repeat;
+    linear-gradient(100deg, rgba(53, 37, 31, 0.9), rgba(53, 37, 31, 0.55)),
+    url("/news-bg.png") center / cover no-repeat;
   box-shadow: 0 14px 34px rgba(53, 37, 31, 0.22);
 }
 
