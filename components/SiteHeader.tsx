@@ -133,32 +133,54 @@ export function SiteHeader() {
             );
           })}
 
-          {/* Scan history shortcut */}
+          {/* Scan Now — mobile menu item (desktop button is on the right) */}
 
           <Link
-            href="/#scan-history"
-            className="history-link"
+            href="/#smart-scanner"
+            className="nav-item scan-now-mobile"
             onClick={() => setOpen(false)}
           >
             <svg
               width="18"
               height="18"
               viewBox="0 0 24 24"
-              fill="none"
+              fill="currentColor"
               stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
+              strokeWidth="1.5"
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <path d="M3 12a9 9 0 1 1 3 6.7" />
-              <path d="M3 4v8h8" />
-              <path d="M12 7v5l4 2" />
+              <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" />
             </svg>
 
-            Scan History
+            Scan Now
           </Link>
         </nav>
+
+        {/* Scan Now action — right side on desktop */}
+
+        <div className="nav-actions">
+          <Link
+            href="/#smart-scanner"
+            className="scan-now-link"
+            onClick={() => setOpen(false)}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2z" />
+            </svg>
+
+            Scan Now
+          </Link>
+        </div>
       </div>
 
       {/* Navbar styling */}
@@ -186,10 +208,25 @@ export function SiteHeader() {
           width: min(1180px, 92%);
           margin: 0 auto;
           min-height: 82px;
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          gap: 24px;
+        }
+
+        .nav-container :global(.detectify-brand) {
+          justify-self: start;
+        }
+
+        .navigation {
+          justify-self: center;
+          justify-content: center;
+        }
+
+        .nav-actions {
+          justify-self: end;
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          gap: 24px;
         }
 
         .nav-container :global(.detectify-brand) {
@@ -286,30 +323,37 @@ export function SiteHeader() {
           background: var(--nav-accent);
         }
 
-        .navigation :global(.history-link) {
+        .scan-now-link {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          margin-left: 12px;
           min-height: 44px;
-          padding: 11px 18px;
-          color: var(--nav-accent);
-          background: rgba(131, 221, 255, 0.08);
-          border: 1px solid rgba(131, 221, 255, 0.35);
+          padding: 11px 20px;
+          color: #071b32;
+          background: var(--nav-accent);
+          border: 1px solid var(--nav-accent);
           border-radius: 11px;
           font-size: 14px;
-          font-weight: 600;
+          font-weight: 700;
           text-decoration: none;
           white-space: nowrap;
           transition:
             background 0.25s ease,
-            color 0.25s ease;
+            transform 0.15s ease;
         }
 
-        .navigation :global(.history-link:hover) {
-          background: var(--nav-accent);
+        .scan-now-link:hover {
+          background: #ffffff;
+          transform: translateY(-1px);
+        }
+
+        .navigation :global(.scan-now-mobile) {
+          display: none;
           color: #071b32;
+          background: var(--nav-accent);
+          font-weight: 700;
+          gap: 8px;
         }
 
         .mobile-toggle {
@@ -341,12 +385,18 @@ export function SiteHeader() {
         @media (max-width: 1050px) {
           .nav-container {
             min-height: 74px;
+            display: flex;
             flex-wrap: wrap;
             gap: 0;
           }
 
+          .nav-actions {
+            display: none;
+          }
+
           .mobile-toggle {
             display: flex;
+            margin-left: auto;
           }
 
           .navigation {
@@ -378,7 +428,8 @@ export function SiteHeader() {
             height: 60%;
           }
 
-          .navigation :global(.history-link) {
+          .navigation :global(.scan-now-mobile) {
+            display: inline-flex;
             margin: 8px 0 0;
             padding: 14px 18px;
           }
@@ -411,7 +462,7 @@ export function SiteHeader() {
 
         @media (prefers-reduced-motion: reduce) {
           .navigation :global(.nav-item),
-          .navigation :global(.history-link) {
+          .scan-now-link {
             transition: none;
           }
         }
