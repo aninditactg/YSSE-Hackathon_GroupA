@@ -1,13 +1,8 @@
 import Link from "next/link";
 
-interface SiteFooterProps {
-  referenceDate: string | null;
-}
-
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
   { href: "/#smart-scanner", label: "Smart Scanner" },
-  { href: "/#scan-history", label: "Scan History" },
   { href: "/#how-it-works", label: "How It Works" },
 ];
 
@@ -25,9 +20,7 @@ const RESOURCES = [
   { href: "/admin", label: "Admin Portal" },
 ];
 
-export function SiteFooter({
-  referenceDate,
-}: SiteFooterProps) {
+export function SiteFooter() {
   const currentYear = new Date().getUTCFullYear();
 
   return (
@@ -48,22 +41,8 @@ export function SiteFooter({
               aria-label="Detectify home"
             >
               <span className="footer-logo">
-
-                <svg
-                  width="30"
-                  height="30"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.png" alt="" width="38" height="38" />
               </span>
 
               <span className="footer-brand-name">
@@ -77,10 +56,6 @@ export function SiteFooter({
               signals and make informed digital
               decisions.
             </p>
-
-            <div className="footer-version">
-              Version 1.0
-            </div>
 
           </div>
 
@@ -140,52 +115,6 @@ export function SiteFooter({
               ))}
             </ul>
           </nav>
-
-        </div>
-
-        {/* Reference data information */}
-
-        <div className="footer-information">
-
-          <div className="footer-reference">
-
-            <span className="footer-reference-icon">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <ellipse
-                  cx="12"
-                  cy="5"
-                  rx="9"
-                  ry="3"
-                />
-
-                <path d="M3 5v14c0 4 18 4 18 0V5" />
-
-                <path d="M3 12c0 4 18 4 18 0" />
-              </svg>
-            </span>
-
-            <span>
-              Latest Reference Date{" "}
-              <strong>
-                {referenceDate ?? "Unavailable"}
-              </strong>
-            </span>
-
-          </div>
-
-          <div className="footer-rule">
-            Rule Set v1
-          </div>
 
         </div>
 
