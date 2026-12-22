@@ -913,11 +913,11 @@
 }
 
 .scanStack:hover .scanPos1 {
-  transform: rotate(8deg) translate(84px, 24px) scale(0.94);
+  transform: rotate(6deg) translate(64px, 20px) scale(0.94);
 }
 
 .scanStack:hover .scanPos2 {
-  transform: rotate(-8deg) translate(-84px, 28px) scale(0.9);
+  transform: rotate(-6deg) translate(-64px, 24px) scale(0.9);
 }
 
 .scanMiniCard {
@@ -927,6 +927,7 @@
   width: 302px;
   margin-left: -151px;
   padding: 16px 18px;
+  overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: 16px;
@@ -935,6 +936,18 @@
   transition:
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease;
+}
+
+.scanCardBeam {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #12b76a, #83ddff, transparent);
+  box-shadow: 0 0 14px rgba(103, 232, 178, 0.75);
+  animation: scanBeamMove 2.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes scanFloatFront {
@@ -949,14 +962,14 @@
 
 .scanPos1 {
   z-index: 2;
-  opacity: 0.92;
-  transform: rotate(5deg) translate(54px, 16px) scale(0.94);
+  opacity: 0.94;
+  transform: rotate(3deg) translate(40px, 13px) scale(0.95);
 }
 
 .scanPos2 {
   z-index: 1;
-  opacity: 0.82;
-  transform: rotate(-5deg) translate(-54px, 20px) scale(0.9);
+  opacity: 0.86;
+  transform: rotate(-3deg) translate(-40px, 16px) scale(0.92);
 }
 
 .scanMiniTop {
@@ -990,11 +1003,11 @@
   }
 
   .scanPos1 {
-    transform: rotate(5deg) translate(34px, 16px) scale(0.94);
+    transform: rotate(3deg) translate(26px, 13px) scale(0.95);
   }
 
   .scanPos2 {
-    transform: rotate(-5deg) translate(-34px, 20px) scale(0.9);
+    transform: rotate(-3deg) translate(-26px, 16px) scale(0.92);
   }
 }
 

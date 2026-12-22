@@ -124,6 +124,7 @@ export function ScanAnimation() {
           const offset = (i - index + STAGES.length) % STAGES.length;
           return (
             <div key={s.label} className={`${styles.scanMiniCard} ${POS_CLASS[offset]}`}>
+              <span className={styles.scanCardBeam} aria-hidden="true" />
               <div className={styles.scanMiniTop}>
                 <span className={styles.scanMiniIcon}>
                   <StageIcon icon={s.icon} />
