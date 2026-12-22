@@ -24,6 +24,12 @@
   --ok-bg: #eaf5ec;
   --ok-line: #1e7b34;
   --info-bg: #eaf3f5;
+  /* Navbar toggle controls (night/default) */
+  --toggle-bg: rgba(131, 221, 255, 0.1);
+  --toggle-hover: rgba(131, 221, 255, 0.22);
+  --toggle-border: rgba(131, 221, 255, 0.35);
+  --toggle-text: #83ddff;
+  --toggle-shadow: none;
 }
 
 * { box-sizing: border-box; }
@@ -282,6 +288,12 @@ html[data-theme="light"] {
   --card: #ffffff;
   --muted: #52677d;
   --line: #d5e1ec;
+  /* Navbar toggle controls (light) */
+  --toggle-bg: #ffffff;
+  --toggle-hover: #eef6fb;
+  --toggle-border: #d5e1ec;
+  --toggle-text: #006d6d;
+  --toggle-shadow: 0 1px 6px rgba(16, 42, 67, 0.08);
 }
 
 html[data-theme="light"] .detectify-header {

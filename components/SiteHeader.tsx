@@ -303,20 +303,27 @@ export function SiteHeader() {
         }
 
         .icon-toggle {
-          width: 44px;
-          height: 44px;
+          appearance: none;
+          width: 40px;
+          height: 40px;
           display: grid;
           place-items: center;
-          border-radius: 11px;
-          border: 1px solid var(--nav-border);
-          background: rgba(255, 255, 255, 0.08);
-          color: var(--nav-accent);
+          border-radius: 999px;
+          border: 1px solid var(--toggle-border, rgba(131, 221, 255, 0.35));
+          background: var(--toggle-bg, rgba(131, 221, 255, 0.1));
+          color: var(--toggle-text, var(--nav-accent));
+          box-shadow: var(--toggle-shadow, none);
+          font: inherit;
           cursor: pointer;
-          transition: background 0.25s ease, transform 0.15s ease;
+          transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.15s ease;
         }
 
         .icon-toggle:hover {
-          background: rgba(131, 221, 255, 0.16);
+          background: var(--toggle-hover, rgba(131, 221, 255, 0.22));
+          transform: translateY(-1px);
         }
 
         .icon-toggle:active {
@@ -325,10 +332,12 @@ export function SiteHeader() {
 
         .lang-toggle {
           width: auto;
-          min-width: 62px;
-          padding: 0 14px;
-          font-size: 14px;
+          min-width: 70px;
+          padding: 0 16px;
+          font-size: 13.5px;
           font-weight: 700;
+          letter-spacing: 0.02em;
+          line-height: 1;
         }
 
         .mobile-toggles {
