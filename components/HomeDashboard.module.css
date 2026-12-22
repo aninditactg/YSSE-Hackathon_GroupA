@@ -69,24 +69,52 @@
 .heroTrusts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 8px;
   list-style: none;
   margin: 22px 0 0;
   padding: 0;
 }
 
+/* Glass trust pills: hover reveals a short explanation (title). */
 .heroTrustItem {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #d7e6f5;
-  font-size: 13.5px;
+  gap: 8px;
+  padding: 6px 14px 6px 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: #e3eef8;
+  font-size: 12.5px;
   font-weight: 600;
+  cursor: default;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
 }
 
-.heroTrustItem svg {
-  color: #67e8b2;
+.heroTrustItem:hover {
+  background: rgba(131, 221, 255, 0.12);
+  border-color: rgba(131, 221, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.heroTrustIcon {
+  width: 20px;
+  height: 20px;
   flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(103, 232, 178, 0.16);
+  color: #67e8b2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroTrustItem {
+    transition: none;
+  }
 }
 
 .hero::before {

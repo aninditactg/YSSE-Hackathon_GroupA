@@ -99,25 +99,32 @@ export default function HomePage() {
 
               <ul className={styles.heroTrusts} aria-label="Why check with Detectify">
                 {[
-                  "No sign-up needed",
-                  "Evidence shown with every result",
-                  "Compared with reviewed records",
+                  { label: "No sign-up needed", hint: "Every check works as a guest." },
+                  {
+                    label: "Evidence with every result",
+                    hint: "Signals, coverage and skipped checks are always listed.",
+                  },
+                  {
+                    label: "Reviewed records",
+                    hint: "Matched against a dated, curated reference library.",
+                  },
                 ].map((item) => (
-                  <li key={item} className={styles.heroTrustItem}>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                    {item}
+                  <li key={item.label} className={styles.heroTrustItem} title={item.hint}>
+                    <span className={styles.heroTrustIcon} aria-hidden="true">
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </span>
+                    {item.label}
                   </li>
                 ))}
               </ul>
