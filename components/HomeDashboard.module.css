@@ -16,7 +16,9 @@
 
   width: 100%;
   min-height: 100vh;
-  background: var(--page-bg);
+  /* Transparent so the site-wide ambient background shows through;
+     the body supplies the page color. */
+  background: transparent;
   color: var(--text-primary);
   overflow-wrap: anywhere;
   padding-bottom: 60px;
