@@ -349,7 +349,7 @@ html[data-theme="light"] .footer-column h2 {
 
   width: 100%;
   margin-top: auto;
-  padding: 64px 0 24px;
+  padding: 44px 0 20px;
   background:
     radial-gradient(
       circle at 10% 20%,
@@ -373,9 +373,9 @@ html[data-theme="light"] .footer-column h2 {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 42px;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
 }
 
 .footer-grid > * {
@@ -428,10 +428,10 @@ html[data-theme="light"] .footer-column h2 {
 }
 
 .footer-description {
-  max-width: 300px;
-  margin: 20px 0;
+  max-width: 360px;
+  margin: 16px 0 0;
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 1.75;
   color: var(--footer-text);
 }
 
@@ -439,8 +439,8 @@ html[data-theme="light"] .footer-column h2 {
 
 .footer-column h2 {
   position: relative;
-  margin: 0 0 22px;
-  padding-bottom: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
   color: var(--white);
   font-size: 17px;
   font-weight: 700;
@@ -487,8 +487,8 @@ html[data-theme="light"] .footer-column h2 {
 /* Safety disclaimer */
 
 .footer-disclaimer {
-  margin-top: 26px;
-  padding: 20px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--footer-border);
 }
 
 .footer-disclaimer strong {
@@ -500,9 +500,10 @@ html[data-theme="light"] .footer-column h2 {
 
 .footer-disclaimer p {
   color: var(--footer-text);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12.5px;
+  line-height: 1.65;
   margin: 0;
+  max-width: 860px;
 }
 
 /* Copyright */
@@ -512,9 +513,8 @@ html[data-theme="light"] .footer-column h2 {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  padding-top: 24px;
-  margin-top: 10px;
+  gap: 10px;
+  padding-top: 16px;
   border-top: 1px solid var(--footer-border);
 }
 
