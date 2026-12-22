@@ -154,6 +154,12 @@ export interface RelatedEntry {
   differences?: string[];
 }
 
+export interface EvidenceDimension {
+  label: string;
+  status: "match" | "mismatch" | "unknown";
+  detail: string;
+}
+
 export interface CheckResult {
   kind: CheckKind;
   /** null = Insufficient evidence (RSK-01). Never a numeric badge for null. */
@@ -174,6 +180,8 @@ export interface CheckResult {
   verdict?: string;
   /** News only, machine-readable status (M2 contract). */
   verificationStatus?: string;
+  /** Multi-dimension trust breakdown (news; not a probability). */
+  evidenceDims?: EvidenceDimension[];
   related?: RelatedEntry[];
   /** Alias of `related` in the M2 example contract (same entries). */
   relatedClaims?: RelatedEntry[];

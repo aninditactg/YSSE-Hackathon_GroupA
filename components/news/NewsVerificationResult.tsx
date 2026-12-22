@@ -55,6 +55,42 @@ export function NewsVerificationResult({
         {riskExplanation && <p style={{ marginBottom: 0 }}>{riskExplanation}</p>}
       </div>
 
+      {result.evidenceDims && result.evidenceDims.length > 0 && (
+        <section aria-label="Trust signals">
+          <h3 style={{ marginBottom: 4 }}>Trust signals</h3>
+          <p className={styles.meta} style={{ marginTop: 0 }}>
+            Several dimensions are compared, not one verdict. These are qualifiers
+            from reviewed records — not probabilities.
+          </p>
+          <div className={styles.dimsRow}>
+            {result.evidenceDims.map((dim) => (
+              <span
+                key={dim.label}
+                className={`${styles.dimChip} ${
+                  dim.status === "match"
+                    ? styles.dimMatch
+                    : dim.status === "mismatch"
+                      ? styles.dimMismatch
+                      : styles.dimUnknown
+                }`}
+                title={dim.detail}
+              >
+                <span className={styles.dimDot} aria-hidden="true" />
+                {dim.label}
+                <span className="sr-only">: {dim.detail}</span>
+              </span>
+            ))}
+          </div>
+          <ul className={styles.diffList}>
+            {result.evidenceDims.map((dim) => (
+              <li key={`${dim.label}-detail`}>
+                <strong>{dim.label}:</strong> {dim.detail}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {result.signals.length > 0 ? (
         <ul className={styles.signalList}>
           {result.signals.map((s) => (

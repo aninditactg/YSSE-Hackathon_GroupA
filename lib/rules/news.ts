@@ -108,6 +108,137 @@ export interface NewsRuleOutput {
   riskExplanation: string;
   related: RelatedEntry[];
   action: string;
+  /** Multi-dimension trust breakdown (not a probability). */
+  evidenceDims: EvidenceDim[];
+}
+
+export interface EvidenceDim {
+  label: string;
+  status: "match" | "mismatch" | "unknown";
+  detail: string;
+}
+
+/**
+ * Several trust dimensions instead of a single verdict, so a user can see
+ * *why* to trust (or not trust) a claim: exact claim, date, location,
+ * subject, reviewed sources and evidence link. These are qualifiers from
+ * the reviewed records, never a probability.
+ */
+export function buildEvidenceDims(
+  input: { claim: string; publicationDate?: string },
+  exactEligible: NewsReference[],
+  candidates: NewsReference[],
+): EvidenceDim[] {
+  const dims: EvidenceDim[] = [];
+  const claimText = normalizeClaimText(input.claim);
+
+  // 1. Exact claim text
+  if (exactEligible.length > 0) {
+    dims.push({
+      label: "Exact claim",
+      status: "match",
+      detail: "The claim matches a reviewed record exactly.",
+    });
+  } else if (candidates.some((c) => tokenJaccardSimilarity(input.claim, c.claim) >= 0.5)) {
+    dims.push({
+      label: "Exact claim",
+      status: "mismatch",
+      detail: "Only similar wording was found - similarity alone cannot decide truth.",
+    });
+  } else {
+    dims.push({
+      label: "Exact claim",
+      status: "unknown",
+      detail: "No reviewed record for this claim.",
+    });
+  }
+
+  // 2. Date
+  const dates = [
+    ...new Set(
+      [...exactEligible, ...candidates]
+        .map((r) => r.effectiveDate)
+        .filter((d): d is string => Boolean(d)),
+    ),
+  ];
+  if (input.publicationDate && dates.length > 0) {
+    const dateMatch = dates.includes(input.publicationDate);
+    dims.push({
+      label: "Date",
+      status: dateMatch ? "match" : "mismatch",
+      detail: dateMatch
+        ? `Reviewed records are dated ${input.publicationDate}.`
+        : `You asked about ${input.publicationDate}; reviewed records are about ${dates.join(", ")}.`,
+    });
+  } else {
+    dims.push({
+      label: "Date",
+      status: "unknown",
+      detail: input.publicationDate
+        ? "No reviewed date to compare with."
+        : "No publication date given.",
+    });
+  }
+
+  // 3. Location
+  const places = [...new Set(exactEligible.map((r) => r.place).filter(Boolean))] as string[];
+  if (places.length === 0) {
+    dims.push({ label: "Location", status: "unknown", detail: "No location recorded." });
+  } else if (places.some((p) => claimText.includes(normalizeText(p)))) {
+    dims.push({
+      label: "Location",
+      status: "match",
+      detail: `Your claim mentions ${places.join(", ")}, as recorded.`,
+    });
+  } else {
+    dims.push({
+      label: "Location",
+      status: "unknown",
+      detail: `The reviewed record is about ${places.join(", ")}; your claim does not mention it.`,
+    });
+  }
+
+  // 4. Subject
+  const subjects = [...new Set(exactEligible.map((r) => r.subject).filter(Boolean))] as string[];
+  if (subjects.length === 0) {
+    dims.push({ label: "Subject", status: "unknown", detail: "No subject recorded." });
+  } else {
+    const subjectMatch = subjects.some((s) =>
+      tokensOf(s).some((t) => claimText.includes(t)),
+    );
+    dims.push({
+      label: "Subject",
+      status: subjectMatch ? "match" : "unknown",
+      detail: subjectMatch
+        ? `Your claim matches the reviewed subject ${subjects.join(", ")}.`
+        : `The reviewed subject is ${subjects.join(", ")}.`,
+    });
+  }
+
+  // 5. Reviewed sources
+  const publishers = new Set(exactEligible.map((r) => r.publisher));
+  if (publishers.size === 0) {
+    dims.push({ label: "Reviewed sources", status: "unknown", detail: "None matched." });
+  } else {
+    dims.push({
+      label: "Reviewed sources",
+      status: publishers.size > 1 ? "mismatch" : "match",
+      detail:
+        publishers.size > 1
+          ? `${publishers.size} reviewed sources disagree.`
+          : "One reviewed source matched.",
+    });
+  }
+
+  // 6. Evidence link
+  const hasEvidence = exactEligible.some((r) => r.evidenceUrl);
+  dims.push({
+    label: "Evidence link",
+    status: hasEvidence ? "match" : "unknown",
+    detail: hasEvidence ? "A reviewed source link is available." : "No reviewed link available.",
+  });
+
+  return dims;
 }
 
 const FINDING_POINTS: Record<NewsFinding, { id: string; points: number; reason: string }> = {
@@ -156,6 +287,8 @@ export function evaluateNews(
   exactEligible: NewsReference[],
   candidates: NewsReference[],
 ): NewsRuleOutput {
+  const evidenceDims = buildEvidenceDims(input, exactEligible, candidates);
+
   const related: RelatedEntry[] = candidates
     .map((ref) => ({ ref, similarity: tokenJaccardSimilarity(input.claim, ref.claim) }))
     .filter((x) => x.similarity >= 0.5)
@@ -180,6 +313,7 @@ export function evaluateNews(
       related,
       action:
         "No reviewed source matches this exact claim and date. Check the original source before sharing.",
+      evidenceDims,
     };
   }
 
@@ -195,6 +329,7 @@ export function evaluateNews(
       related: exactEligible.map((ref) => toRelatedEntry(ref, input)),
       action:
         "Reviewed sources disagree on this exact claim, so no score is shown. Compare the sources yourself.",
+      evidenceDims,
     };
   }
 
@@ -219,5 +354,6 @@ export function evaluateNews(
       finding === "supported"
         ? "This exact claim is supported by a reviewed source. Still check the original before sharing."
         : "Do not rely on this claim. Open the reviewed source to see why.",
+    evidenceDims,
   };
 }

@@ -498,6 +498,98 @@
   font-size: 11.5px;
 }
 
+/* Swapping cases inside the fact card */
+@keyframes factSwap {
+  from { opacity: 0; transform: translateY(9px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.factBody {
+  animation: factSwap 0.45s ease both;
+}
+
+.factToneSupported .factVerdict { color: #027a48; }
+.factToneSupported .factVerdictScore { background: #eaf5ec; color: #027a48; }
+
+.factToneContradicted .factVerdict { color: #b42318; }
+.factToneContradicted .factVerdictScore { background: #fef3f2; color: #b42318; }
+
+.factToneMixed .factVerdict { color: #b54708; }
+.factToneMixed .factVerdictScore { background: #fffaeb; color: #b54708; }
+
+.factToneUnverified .factVerdict { color: #806455; }
+.factToneUnverified .factVerdictScore { background: #f4ede6; color: #806455; }
+
+.factToneConflicting .factVerdict { color: #175cd3; }
+.factToneConflicting .factVerdictScore { background: #eff8ff; color: #175cd3; }
+
+.factDots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.factDotIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d8c3ab;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.factDotIndicatorActive {
+  width: 16px;
+  border-radius: 999px;
+  background: #35251f;
+}
+
+/* Evidence dimensions (multi-type trust breakdown under a result) */
+.dimsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+.dimChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: help;
+}
+
+.dimMatch {
+  background: #eaf5ec;
+  color: #027a48;
+  border-color: #abefc6;
+}
+
+.dimMismatch {
+  background: #fef3f2;
+  color: #b42318;
+  border-color: #fecdca;
+}
+
+.dimUnknown {
+  background: #f4ede6;
+  color: #806455;
+  border-color: #e8d8c5;
+}
+
+.dimDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
 .chipRow {
   display: flex;
   flex-wrap: wrap;

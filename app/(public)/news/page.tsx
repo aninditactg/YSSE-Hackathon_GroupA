@@ -1,4 +1,5 @@
 import { NewsVerificationForm } from "../../../components/news/NewsVerificationForm";
+import { NewsFactCard } from "../../../components/news/NewsFactCard";
 import styles from "../../../components/news/news.module.css";
 
 /** M2 — Fake News Detection & Claim Verification (owner: Md Rabbi Miah). */
@@ -26,33 +27,7 @@ export default function NewsPage() {
           </div>
 
           <div className={styles.bannerVisual} aria-hidden="true">
-            <div className={styles.factCard}>
-              <div className={styles.factCardTop}>
-                <span className={styles.factStamp}>FACT CHECK</span>
-                <span className={styles.factStatus}>Reviewed</span>
-              </div>
-              <p className={styles.factHeadline}>
-                “Campus North is closed on 8 July.”
-              </p>
-              <div className={styles.factRows}>
-                <span className={styles.factRow}>
-                  <i className={styles.factDot} style={{ background: "#2e90fa" }} />
-                  University notice, 8 July
-                </span>
-                <span className={styles.factRow}>
-                  <i className={styles.factDot} style={{ background: "#bba86e" }} />
-                  Same date and location
-                </span>
-                <span className={styles.factRow}>
-                  <i className={styles.factDot} style={{ background: "#e58b8b" }} />
-                  Wording compared exactly
-                </span>
-              </div>
-              <div className={styles.factVerdict}>
-                Supported
-                <span className={styles.factVerdictScore}>0 points</span>
-              </div>
-            </div>
+            <NewsFactCard />
           </div>
         </div>
       </div>

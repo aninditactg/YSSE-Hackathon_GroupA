@@ -94,6 +94,7 @@ export async function runCheck(input: CheckRequest): Promise<CheckResult> {
         evaluable: out.evaluable,
         verdict: out.verdict,
         verificationStatus: out.verificationStatus,
+        evidenceDims: out.evidenceDims,
         related: out.related,
         relatedClaims: out.related,
         lesson: out.evaluable ? "check-news-claims" : GENERAL_LESSON,
