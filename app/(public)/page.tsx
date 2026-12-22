@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { SessionSummary } from "../../components/SessionDashboard";
 import styles from "../../components/HomeDashboard.module.css";
 import ScannerTabs from "../../components/ScannerTabs";
 import DonationCheckForm from "../../components/DonationCheckForm";
@@ -181,7 +180,7 @@ export default function HomePage() {
                 </p>
 
                 <span className={styles.featureLink}>
-                  Explore →
+                  Explore
                 </span>
               </Link>
             ))}
@@ -207,56 +206,9 @@ export default function HomePage() {
               </p>
 
               <span className={styles.featureLink}>
-                View summary →
+                View summary
               </span>
             </a>
-          </div>
-        </section>
-
-        {/* Guest dashboard */}
-
-        <section
-          className={styles.historySection}
-          id="scan-history"
-          aria-label="Guest session summary"
-        >
-          <div className={styles.historyCard}>
-            <SessionSummary />
-          </div>
-        </section>
-
-        {/* How it works */}
-
-        <section
-          className={styles.howItWorks}
-          id="how-it-works"
-        >
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              How it works
-            </h2>
-
-            <p className={styles.sectionDescription}>
-              Three simple steps to make more informed
-              digital decisions.
-            </p>
-          </div>
-
-          <div className={styles.stepsGrid}>
-            {steps.map((step) => (
-              <article
-                key={step.number}
-                className={styles.stepCard}
-              >
-                <div className={styles.stepNumber}>
-                  {step.number}
-                </div>
-
-                <h3>{step.title}</h3>
-
-                <p>{step.description}</p>
-              </article>
-            ))}
           </div>
         </section>
 
@@ -328,6 +280,41 @@ export default function HomePage() {
             <Link href="/donation" className={styles.exampleCta}>
               Try the donation example
             </Link>
+          </div>
+        </section>
+
+        {/* How it works — kept last on the page */}
+
+        <section
+          className={styles.howItWorks}
+          id="how-it-works"
+        >
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>
+              How it works
+            </h2>
+
+            <p className={styles.sectionDescription}>
+              Three simple steps to make more informed
+              digital decisions.
+            </p>
+          </div>
+
+          <div className={styles.stepsGrid}>
+            {steps.map((step) => (
+              <article
+                key={step.number}
+                className={styles.stepCard}
+              >
+                <div className={styles.stepNumber}>
+                  {step.number}
+                </div>
+
+                <h3>{step.title}</h3>
+
+                <p>{step.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 

@@ -112,7 +112,7 @@ export function SiteHeader() {
         >
           <span className="logo-box">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="" width="38" height="38" />
+            <img src="/logo-mark.png" alt="" width="38" height="38" />
           </span>
 
           <span className="brand-content">

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   description:
     "Check suspicious donation appeals, news claims, social profiles, links and applications before taking action.",
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/logo-mark.png",
+    shortcut: "/logo-mark.png",
+    apple: "/logo-mark.png",
   },
 };
 

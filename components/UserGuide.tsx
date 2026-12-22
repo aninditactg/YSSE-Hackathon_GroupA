@@ -77,7 +77,7 @@ export function UserGuide() {
         aria-labelledby="guide-title"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="guideLogo" src="/logo.png" alt="" width="54" height="54" />
+        <img className="guideLogo" src="/logo-mark.png" alt="" width="54" height="54" />
         <h2 id="guide-title" className="guideTitle">
           Welcome to Detectify
         </h2>

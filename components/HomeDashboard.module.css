@@ -463,6 +463,9 @@
 
 .sectionHeader {
   margin-bottom: 28px;
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
 }
 
 .sectionTitle {
@@ -1185,10 +1188,6 @@
   border-radius: 999px;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.exampleCta::after {
-  content: "→";
 }
 
 .exampleCta:hover {
